@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local QA previews
+/_preview/
+
+# generated reel build artifacts
+/scripts/reel/.cache/
+/scripts/reel/master/
+/scripts/reel/preview/
