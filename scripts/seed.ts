@@ -42,11 +42,12 @@ async function main() {
   }
 
   const { db, sqlClient } = await import("../db/index");
+  const { sql } = await import("drizzle-orm");
   const schema = await import("../db/schema");
   const { hashPassword } = await import("../lib/password");
   const { nextRequestCode } = await import("../db/code");
   const { todayIST, addDays, formatDateLong } = await import("../lib/dates");
-  const { divisions } = await import("../content/divisions");
+  const { portalDomains } = await import("../content/od-domains");
 
   const {
     auditLogs,
@@ -62,17 +63,7 @@ async function main() {
   } = schema;
 
   try {
-    // 1. Domains (upsert by slug)
-    const domainValues = divisions.map((d) => ({
-      slug: d.slug,
-      name: d.title,
-      description: d.description,
-    }));
-    await db.insert(domains).values(domainValues).onConflictDoNothing();
-    const domainRows = await db.select().from(domains);
-    const domainBySlug = new Map(domainRows.map((d) => [d.slug, d]));
-
-    // 2. Skip if already seeded (unless --force)
+    // 1. Skip if already seeded (unless --force)
     const existingUsers = await db.select({ id: users.id }).from(users).limit(1);
     if (existingUsers.length > 0) {
       if (!force) {
@@ -88,8 +79,23 @@ async function main() {
       await db.delete(odRequests);
       await db.delete(sessions);
       await db.delete(users);
+      await db.delete(domains);
       await db.delete(counters);
     }
+
+    // 2. Domains (upsert by slug)
+    await db
+      .insert(domains)
+      .values(portalDomains)
+      .onConflictDoUpdate({
+        target: domains.slug,
+        set: {
+          name: sql`excluded.name`,
+          description: sql`excluded.description`,
+        },
+      });
+    const domainRows = await db.select().from(domains);
+    const domainBySlug = new Map(domainRows.map((d) => [d.slug, d]));
 
     const passwordHash = hashPassword(password);
     const today = todayIST();
@@ -118,13 +124,12 @@ async function main() {
 
     // 4. One office bearer per domain
     const bearerSpec: Record<string, { email: string; name: string }> = {
-      "film-direction": { email: "bearer.film@mg.test", name: "Demo Film Bearer" },
-      cinematography: { email: "bearer.cine@mg.test", name: "Demo Cine Bearer" },
       photography: { email: "bearer.photo@mg.test", name: "Demo Photo Bearer" },
-      "editing-post": { email: "bearer.edit@mg.test", name: "Demo Edit Bearer" },
-      "sound-music": { email: "bearer.sound@mg.test", name: "Demo Sound Bearer" },
-      "writing-story": { email: "bearer.write@mg.test", name: "Demo Write Bearer" },
-      "design-broadcast": { email: "bearer.design@mg.test", name: "Demo Design Bearer" },
+      videography: { email: "bearer.video@mg.test", name: "Demo Video Bearer" },
+      "video-editing": { email: "bearer.editing@mg.test", name: "Demo Editing Bearer" },
+      hosting: { email: "bearer.hosting@mg.test", name: "Demo Hosting Bearer" },
+      direction: { email: "bearer.direction@mg.test", name: "Demo Direction Bearer" },
+      "vfx-motion-graphics": { email: "bearer.vfx@mg.test", name: "Demo VFX Bearer" },
     };
     const bearerBySlug: Record<string, typeof admin> = {};
     for (const [slug, spec] of Object.entries(bearerSpec)) {
@@ -155,13 +160,12 @@ async function main() {
       domainId: string;
     };
     const memberSpec: Record<string, { key: string; label: string; dept: string; cls: string; year: string }> = {
-      "film-direction": { key: "FILM", label: "Film", dept: "CSE", cls: "CSE-A", year: "III" },
-      cinematography: { key: "CINE", label: "Cine", dept: "ECE", cls: "ECE-B", year: "II" },
       photography: { key: "PHOTO", label: "Photo", dept: "IT", cls: "IT-A", year: "III" },
-      "editing-post": { key: "EDIT", label: "Edit", dept: "AIDS", cls: "AIDS-A", year: "II" },
-      "sound-music": { key: "SOUND", label: "Sound", dept: "MECH", cls: "MECH-A", year: "IV" },
-      "writing-story": { key: "WRITE", label: "Write", dept: "CSE", cls: "CSE-B", year: "I" },
-      "design-broadcast": { key: "DESIGN", label: "Design", dept: "EEE", cls: "EEE-A", year: "III" },
+      videography: { key: "VIDEO", label: "Video", dept: "ECE", cls: "ECE-B", year: "II" },
+      "video-editing": { key: "EDITING", label: "Editing", dept: "AIDS", cls: "AIDS-A", year: "II" },
+      hosting: { key: "HOSTING", label: "Hosting", dept: "MECH", cls: "MECH-A", year: "IV" },
+      direction: { key: "DIRECTION", label: "Direction", dept: "CSE", cls: "CSE-A", year: "III" },
+      "vfx-motion-graphics": { key: "VFX", label: "VFX", dept: "EEE", cls: "EEE-A", year: "III" },
     };
     const membersBySlug: Record<string, SeedMember[]> = {};
     let rollCounter = 1;
@@ -334,7 +338,7 @@ async function main() {
 
     // ---- Request 1: PENDING_DOMAIN (bearer needs to act) ----
     {
-      const submitter = m("film-direction", 0);
+      const submitter = m("direction", 0);
       const submittedAt = minsAgo(40);
       await seedRequest({
         work: "Demo Campus Tour Shoot",
@@ -347,9 +351,9 @@ async function main() {
         signatureState: "NOT_REQUIRED",
         dates: [addDays(today, 3), addDays(today, 4)],
         participants: [
-          { member: submitter, slug: "film-direction", status: "PENDING" },
-          { member: m("film-direction", 1), slug: "film-direction", status: "PENDING" },
-          { member: m("cinematography", 0), slug: "cinematography", status: "PENDING" },
+          { member: submitter, slug: "direction", status: "PENDING" },
+          { member: m("direction", 1), slug: "direction", status: "PENDING" },
+          { member: m("videography", 0), slug: "videography", status: "PENDING" },
         ],
         approvals: [
           {
@@ -362,25 +366,25 @@ async function main() {
         ],
         notifications: [
           {
-            userId: b("film-direction").id,
+            userId: b("direction").id,
             type: "approval",
             title: "Domain approval needed — {code}",
-            body: "Demo Campus Tour Shoot · 2 student(s) from Film & Direction await your approval.",
+            body: "Demo Campus Tour Shoot · 2 student(s) from Direction await your approval.",
           },
           {
-            userId: b("cinematography").id,
+            userId: b("videography").id,
             type: "approval",
             title: "Domain approval needed — {code}",
-            body: "Demo Campus Tour Shoot · 1 student(s) from Cinematography await your approval.",
+            body: "Demo Campus Tour Shoot · 1 student(s) from Videography await your approval.",
           },
           {
-            userId: m("film-direction", 1).id,
+            userId: m("direction", 1).id,
             type: "info",
             title: "You were added to OD request {code}",
             body: "Demo Campus Tour Shoot · awaiting domain approval.",
           },
           {
-            userId: m("cinematography", 0).id,
+            userId: m("videography", 0).id,
             type: "info",
             title: "You were added to OD request {code}",
             body: "Demo Campus Tour Shoot · awaiting domain approval.",
@@ -391,9 +395,9 @@ async function main() {
 
     // ---- Request 2: PENDING_COORDINATOR (faculty needs to act; principal signature flagged) ----
     {
-      const raiser = b("film-direction");
+      const raiser = b("direction");
       const submittedAt = minsAgo(300);
-      const filmApprovedAt = minsAgo(220);
+      const directionApprovedAt = minsAgo(220);
       const photoApprovedAt = minsAgo(200);
       const editApprovedAt = minsAgo(180);
       const flaggedAt = minsAgo(175);
@@ -401,7 +405,7 @@ async function main() {
         work: "Demo Annual Day Reel Coverage",
         venue: "Main Auditorium",
         purpose:
-          "Demo record — photo, edit and film students covering the annual day programme for the Guild reel.",
+          "Demo record — photo, editing and direction students covering the annual day programme for the Guild reel.",
         createdBy: raiser.id,
         submittedAt,
         status: "PENDING_COORDINATOR",
@@ -417,18 +421,18 @@ async function main() {
             actedAt: photoApprovedAt,
           },
           {
-            member: m("editing-post", 0),
-            slug: "editing-post",
+            member: m("video-editing", 0),
+            slug: "video-editing",
             status: "APPROVED",
-            actedById: b("editing-post").id,
+            actedById: b("video-editing").id,
             actedAt: editApprovedAt,
           },
           {
-            member: m("film-direction", 1),
-            slug: "film-direction",
+            member: m("direction", 1),
+            slug: "direction",
             status: "APPROVED",
-            actedById: b("film-direction").id,
-            actedAt: filmApprovedAt,
+            actedById: b("direction").id,
+            actedAt: directionApprovedAt,
           },
         ],
         approvals: [
@@ -454,25 +458,25 @@ async function main() {
             createdAt: flaggedAt,
           },
           {
-            actorId: b("editing-post").id,
+            actorId: b("video-editing").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("editing-post", 0).name} (${m("editing-post", 0).rollNo})`,
+            comment: `Approved ${m("video-editing", 0).name} (${m("video-editing", 0).rollNo})`,
             createdAt: editApprovedAt,
           },
           {
-            actorId: b("film-direction").id,
+            actorId: b("direction").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("film-direction", 1).name} (${m("film-direction", 1).rollNo})`,
-            createdAt: filmApprovedAt,
+            comment: `Approved ${m("direction", 1).name} (${m("direction", 1).rollNo})`,
+            createdAt: directionApprovedAt,
           },
           {
-            actorId: b("film-direction").id,
+            actorId: b("direction").id,
             stage: "SYSTEM",
             action: "ALL_DOMAIN_APPROVED",
             comment: "Every participant row has domain approval",
-            createdAt: filmApprovedAt,
+            createdAt: directionApprovedAt,
           },
         ],
         notifications: [
@@ -501,17 +505,17 @@ async function main() {
 
     // ---- Request 3: APPROVED (no Principal signature needed) ----
     {
-      const raiser = b("design-broadcast");
+      const raiser = b("hosting");
       const submittedAt = minsAgo(1440);
-      const soundAt = minsAgo(1380);
-      const designAt = minsAgo(1360);
+      const hostingAt = minsAgo(1380);
+      const vfxAt = minsAgo(1360);
       const allAt = minsAgo(1360);
       const approvedAt = minsAgo(1200);
       await seedRequest({
         work: "Demo Podcast Set Recording",
         venue: "Media Studio, Block C",
         purpose:
-          "Demo record — sound and design students recording the pilot episode of the Guild podcast.",
+          "Demo record — hosting and VFX students recording the pilot episode of the Guild podcast.",
         createdBy: raiser.id,
         submittedAt,
         status: "APPROVED",
@@ -521,25 +525,25 @@ async function main() {
         dates: [addDays(today, 8)],
         participants: [
           {
-            member: m("sound-music", 0),
-            slug: "sound-music",
+            member: m("hosting", 0),
+            slug: "hosting",
             status: "APPROVED",
-            actedById: b("sound-music").id,
-            actedAt: soundAt,
+            actedById: b("hosting").id,
+            actedAt: hostingAt,
           },
           {
-            member: m("sound-music", 1),
-            slug: "sound-music",
+            member: m("hosting", 1),
+            slug: "hosting",
             status: "APPROVED",
-            actedById: b("sound-music").id,
-            actedAt: soundAt,
+            actedById: b("hosting").id,
+            actedAt: hostingAt,
           },
           {
-            member: m("design-broadcast", 0),
-            slug: "design-broadcast",
+            member: m("vfx-motion-graphics", 0),
+            slug: "vfx-motion-graphics",
             status: "APPROVED",
-            actedById: b("design-broadcast").id,
-            actedAt: designAt,
+            actedById: b("vfx-motion-graphics").id,
+            actedAt: vfxAt,
           },
         ],
         approvals: [
@@ -551,28 +555,28 @@ async function main() {
             createdAt: submittedAt,
           },
           {
-            actorId: b("sound-music").id,
+            actorId: b("hosting").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("sound-music", 0).name} (${m("sound-music", 0).rollNo})`,
-            createdAt: soundAt,
+            comment: `Approved ${m("hosting", 0).name} (${m("hosting", 0).rollNo})`,
+            createdAt: hostingAt,
           },
           {
-            actorId: b("sound-music").id,
+            actorId: b("hosting").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("sound-music", 1).name} (${m("sound-music", 1).rollNo})`,
-            createdAt: soundAt,
+            comment: `Approved ${m("hosting", 1).name} (${m("hosting", 1).rollNo})`,
+            createdAt: hostingAt,
           },
           {
-            actorId: b("design-broadcast").id,
+            actorId: b("vfx-motion-graphics").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("design-broadcast", 0).name} (${m("design-broadcast", 0).rollNo})`,
-            createdAt: designAt,
+            comment: `Approved ${m("vfx-motion-graphics", 0).name} (${m("vfx-motion-graphics", 0).rollNo})`,
+            createdAt: vfxAt,
           },
           {
-            actorId: b("design-broadcast").id,
+            actorId: b("vfx-motion-graphics").id,
             stage: "SYSTEM",
             action: "ALL_DOMAIN_APPROVED",
             comment: "Every participant row has domain approval",
@@ -588,20 +592,20 @@ async function main() {
         ],
         notifications: [
           {
-            userId: m("sound-music", 0).id,
+            userId: m("hosting", 0).id,
             type: "success",
             title: "OD approved — {code}",
             body: "Demo Podcast Set Recording: OD granted by the Faculty In-charge.",
             readAt: minsAgo(1100),
           },
           {
-            userId: m("sound-music", 1).id,
+            userId: m("hosting", 1).id,
             type: "success",
             title: "OD approved — {code}",
             body: "Demo Podcast Set Recording: OD granted by the Faculty In-charge.",
           },
           {
-            userId: m("design-broadcast", 0).id,
+            userId: m("vfx-motion-graphics", 0).id,
             type: "success",
             title: "OD approved — {code}",
             body: "Demo Podcast Set Recording: OD granted by the Faculty In-charge.",
@@ -625,7 +629,7 @@ async function main() {
         work: "Demo Convocation Photo Archive",
         venue: "College Grounds",
         purpose:
-          "Demo record — photo, design and edit students documenting the convocation for the institutional archive.",
+          "Demo record — photo, VFX and editing students documenting the convocation for the institutional archive.",
         createdBy: raiser.id,
         submittedAt,
         status: "APPROVED",
@@ -645,17 +649,17 @@ async function main() {
             actedAt: pAt,
           },
           {
-            member: m("design-broadcast", 1),
-            slug: "design-broadcast",
+            member: m("vfx-motion-graphics", 1),
+            slug: "vfx-motion-graphics",
             status: "APPROVED",
-            actedById: b("design-broadcast").id,
+            actedById: b("vfx-motion-graphics").id,
             actedAt: dAt,
           },
           {
-            member: m("editing-post", 1),
-            slug: "editing-post",
+            member: m("video-editing", 1),
+            slug: "video-editing",
             status: "APPROVED",
-            actedById: b("editing-post").id,
+            actedById: b("video-editing").id,
             actedAt: eAt,
           },
         ],
@@ -682,21 +686,21 @@ async function main() {
             createdAt: flagAt,
           },
           {
-            actorId: b("design-broadcast").id,
+            actorId: b("vfx-motion-graphics").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("design-broadcast", 1).name} (${m("design-broadcast", 1).rollNo})`,
+            comment: `Approved ${m("vfx-motion-graphics", 1).name} (${m("vfx-motion-graphics", 1).rollNo})`,
             createdAt: dAt,
           },
           {
-            actorId: b("editing-post").id,
+            actorId: b("video-editing").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("editing-post", 1).name} (${m("editing-post", 1).rollNo})`,
+            comment: `Approved ${m("video-editing", 1).name} (${m("video-editing", 1).rollNo})`,
             createdAt: eAt,
           },
           {
-            actorId: b("editing-post").id,
+            actorId: b("video-editing").id,
             stage: "SYSTEM",
             action: "ALL_DOMAIN_APPROVED",
             comment: "Every participant row has domain approval",
@@ -725,13 +729,13 @@ async function main() {
             body: "Demo Convocation Photo Archive: the signed OD sheet has been recorded and archived.",
           },
           {
-            userId: m("design-broadcast", 1).id,
+            userId: m("vfx-motion-graphics", 1).id,
             type: "success",
             title: "OD sheet signed — {code}",
             body: "Demo Convocation Photo Archive: the signed OD sheet has been recorded and archived.",
           },
           {
-            userId: m("editing-post", 1).id,
+            userId: m("video-editing", 1).id,
             type: "success",
             title: "OD sheet signed — {code}",
             body: "Demo Convocation Photo Archive: the signed OD sheet has been recorded and archived.",
@@ -745,8 +749,8 @@ async function main() {
       const raiser = b("photography");
       const submittedAt = minsAgo(20000);
       const pAt = minsAgo(19900);
-      const desAt = minsAgo(19880);
-      const wAt = minsAgo(19860);
+      const vfxAt = minsAgo(19880);
+      const hostingAt = minsAgo(19860);
       const allAt = minsAgo(19860);
       const approvedAt = minsAgo(19700);
       await seedRequest({
@@ -769,18 +773,18 @@ async function main() {
             actedAt: pAt,
           },
           {
-            member: m("design-broadcast", 0),
-            slug: "design-broadcast",
+            member: m("vfx-motion-graphics", 0),
+            slug: "vfx-motion-graphics",
             status: "APPROVED",
-            actedById: b("design-broadcast").id,
-            actedAt: desAt,
+            actedById: b("vfx-motion-graphics").id,
+            actedAt: vfxAt,
           },
           {
-            member: m("writing-story", 0),
-            slug: "writing-story",
+            member: m("hosting", 0),
+            slug: "hosting",
             status: "APPROVED",
-            actedById: b("writing-story").id,
-            actedAt: wAt,
+            actedById: b("hosting").id,
+            actedAt: hostingAt,
           },
         ],
         approvals: [
@@ -799,21 +803,21 @@ async function main() {
             createdAt: pAt,
           },
           {
-            actorId: b("design-broadcast").id,
+            actorId: b("vfx-motion-graphics").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("design-broadcast", 0).name} (${m("design-broadcast", 0).rollNo})`,
-            createdAt: desAt,
+            comment: `Approved ${m("vfx-motion-graphics", 0).name} (${m("vfx-motion-graphics", 0).rollNo})`,
+            createdAt: vfxAt,
           },
           {
-            actorId: b("writing-story").id,
+            actorId: b("hosting").id,
             stage: "DOMAIN",
             action: "APPROVED",
-            comment: `Approved ${m("writing-story", 0).name} (${m("writing-story", 0).rollNo})`,
-            createdAt: wAt,
+            comment: `Approved ${m("hosting", 0).name} (${m("hosting", 0).rollNo})`,
+            createdAt: hostingAt,
           },
           {
-            actorId: b("writing-story").id,
+            actorId: b("hosting").id,
             stage: "SYSTEM",
             action: "ALL_DOMAIN_APPROVED",
             comment: "Every participant row has domain approval",
@@ -833,7 +837,7 @@ async function main() {
 
     // ---- Request 6: RETURNED (member can edit and resubmit) ----
     {
-      const raiser = m("writing-story", 0);
+      const raiser = m("direction", 0);
       const submittedAt = minsAgo(90);
       const returnedAt = minsAgo(45);
       const reason = "Add the shoot location and move the date to match the revised schedule.";
@@ -847,7 +851,7 @@ async function main() {
         signatureState: "NOT_REQUIRED",
         returnReason: reason,
         dates: [addDays(today, 7)],
-        participants: [{ member: raiser, slug: "writing-story", status: "PENDING" }],
+        participants: [{ member: raiser, slug: "direction", status: "PENDING" }],
         approvals: [
           {
             actorId: raiser.id,
@@ -857,7 +861,7 @@ async function main() {
             createdAt: submittedAt,
           },
           {
-            actorId: b("writing-story").id,
+            actorId: b("direction").id,
             stage: "DOMAIN",
             action: "RETURNED",
             comment: reason,
@@ -881,14 +885,13 @@ async function main() {
     const accountLines = [
       ["Admin", "admin@mg.test"],
       ["Faculty In-charge", "faculty@mg.test"],
-      ["Film & Direction bearer", "bearer.film@mg.test"],
-      ["Cinematography bearer", "bearer.cine@mg.test"],
       ["Photography bearer", "bearer.photo@mg.test"],
-      ["Editing & Post bearer", "bearer.edit@mg.test"],
-      ["Sound & Music bearer", "bearer.sound@mg.test"],
-      ["Writing & Story bearer", "bearer.write@mg.test"],
-      ["Design & Broadcast bearer", "bearer.design@mg.test"],
-      ["Member (Film) — has own requests", "member.film1@mg.test"],
+      ["Videography bearer", "bearer.video@mg.test"],
+      ["Video Editing bearer", "bearer.editing@mg.test"],
+      ["Hosting bearer", "bearer.hosting@mg.test"],
+      ["Direction bearer", "bearer.direction@mg.test"],
+      ["VFX & Motion Graphics bearer", "bearer.vfx@mg.test"],
+      ["Member (Direction) — has own requests", "member.direction1@mg.test"],
       ["Member (Photo)", "member.photo1@mg.test"],
     ];
     for (const [label, email] of accountLines) {
