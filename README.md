@@ -21,6 +21,26 @@ A cinematic, eight-chapter single-page experience plus a dedicated festival rout
 
 The dedicated festival route is at **`/nizhalpadavi`**, with its own navigation, auditorium hero, edition archive, evening programme and entry information.
 
+## Guild Portal (On-Duty)
+
+The full-stack **On-Duty (OD) portal** lives under **`/login`** and **`/portal`**:
+
+1. A student raises a self-only request, or a domain bearer / faculty / admin raises a group request picking students across domains.
+2. Each student's **domain office bearer** approves the rows belonging to their domain (bearers cannot approve their own row). When every row is approved the request moves on automatically.
+3. The **Faculty In-charge** (or admin) gives the final approval. Either a domain bearer or staff can flag an OD as essential — only flagged requests need the Principal's signature.
+4. Staff print the official **On-Duty Request Form** at `/print/od/[id]` (A4, letterhead from `public/brand/od-letterhead.png`) and, after collecting the physical signature, record it in the portal.
+5. Every transition raises in-app notifications. Members, requests, domains and the full OD register (with CSV export) live in the portal.
+
+Roles: `MEMBER`, `BEARER` (domain office bearer), `FACULTY` (Faculty In-charge / staff coordinator), `ADMIN`.
+
+### Data and local setup
+
+- **Database:** Neon Postgres via Drizzle ORM (`db/schema.ts`, SQL migration in `drizzle/`). Set `DATABASE_URL` in `.env.local` (pulled from Vercel with `npx vercel env pull .env.local`).
+- **Demo seed:** `npm run seed` fills the seven domains with clearly fake `@mg.test` accounts and six demo OD requests covering every workflow state. It is idempotent; `npm run seed -- --force` wipes portal tables and reseeds. Requires `SEED_DEMO_PASSWORD` (min 8 characters) in `.env.local`. Production starts empty unless seeded.
+- **Auth today:** email + password (scrypt hashes, HTTP-only session cookies). Google OAuth (`@srishakthi.ac.in` for students, `@siet.ac.in` for staff), email delivery, signed-scan upload, self-service roster import and a public QR verification page are planned follow-ups.
+
+Portal routes: `/login`, `/portal`, `/portal/requests`, `/portal/requests/new`, `/portal/requests/[id]`, `/portal/requests/[id]/edit`, `/portal/approvals`, `/portal/coordinator`, `/portal/records`, `/portal/records/export`, `/portal/notifications`, `/portal/profile`, `/portal/admin/members`, `/portal/admin/members/[id]`, `/portal/admin/domains`, `/print/od/[id]`.
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack) and React 19
@@ -29,6 +49,7 @@ The dedicated festival route is at **`/nizhalpadavi`**, with its own navigation,
 - Framer Motion for component motion
 - Lucide React icons
 - Sharp and `@napi-rs/canvas` for the local media/ident pipeline
+- Neon Postgres, Drizzle ORM and `postgres.js` for the Guild Portal
 
 ## Run locally
 
