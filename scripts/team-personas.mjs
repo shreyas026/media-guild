@@ -4,12 +4,11 @@ let s = fs.readFileSync(p, "utf8");
 s = s.replace("  description: string;\n};", "  description: string;\n  persona: string;\n  /** Add a verified name here when the roster is signed off. */\n  person?: { name: string; credit?: string };\n};");
 const personas = {
   Direction: "The one who sees the whole film before a single frame exists.",
-  Cinematography: "The one who decides what the light is allowed to touch.",
-  Editing: "The one who finds the film hiding inside the footage.",
-  Sound: "The one who builds the room you cannot see.",
-  Writing: "The one who starts the argument on paper.",
-  Design: "The one who makes you look before you press play.",
-  Production: "The one who keeps the whole room standing.",
+  Videography: "The one who decides what the light is allowed to touch.",
+  Photography: "The one who finds the moment everyone else walked past.",
+  "Video Editing": "The one who finds the film hiding inside the footage.",
+  Hosting: "The one who makes the room lean in.",
+  "VFX & Motion Graphics": "The one who makes the impossible look effortless.",
 };
 for (const [role, persona] of Object.entries(personas)) {
   const marker = `    role: "${role}",`;

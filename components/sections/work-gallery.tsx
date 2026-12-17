@@ -1,13 +1,12 @@
 "use client";
 
 import {
-  Aperture,
-  AudioWaveform,
   Camera,
   Clapperboard,
-  MonitorPlay,
-  PenLine,
+  Mic,
   Scissors,
+  Sparkles,
+  Video,
 } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
@@ -16,13 +15,12 @@ import { usePrefersReducedMotion } from "@/lib/hooks";
 import { divisions } from "@/content/divisions";
 
 const icons = {
-  film: Clapperboard,
-  aperture: Aperture,
   camera: Camera,
+  video: Video,
   scissors: Scissors,
-  sound: AudioWaveform,
-  pen: PenLine,
-  broadcast: MonitorPlay,
+  mic: Mic,
+  clapper: Clapperboard,
+  sparkles: Sparkles,
 };
 
 export function WorkGallery() {
@@ -78,7 +76,7 @@ export function WorkGallery() {
       <div className="flex h-full flex-col justify-center">
         <div className="shell-wide flex items-center justify-between gap-6 pb-6 pt-4">
           <p className="label text-smoke-dim">
-            Seven disciplines / one collective
+            Six domains / one collective
           </p>
           <p className="label hidden items-center gap-3 text-bone lg:flex">
             Scroll to pan
@@ -158,7 +156,7 @@ export function WorkGallery() {
               className="h-full w-full origin-left scale-x-0 bg-crimson"
             />
           </div>
-          <span className="label text-smoke-dim">07</span>
+          <span className="label text-smoke-dim">06</span>
         </div>
       </div>
     </div>

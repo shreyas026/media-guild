@@ -7,19 +7,17 @@ import { Marquee } from "@/components/ui/marquee";
 
 const facts = [
   { value: "2018", label: "Channel live" },
-  { value: "07", label: "Practice areas" },
+  { value: "06", label: "Official domains" },
   { value: "01", label: "National festival" },
 ];
 
 const disciplines = [
-  "Film",
   "Photography",
-  "Cinematography",
-  "Editing",
-  "Sound",
-  "Writing",
-  "Design",
-  "Broadcast",
+  "Videography",
+  "Video Editing",
+  "Hosting",
+  "Direction",
+  "VFX & Motion Graphics",
 ];
 
 export function Guild() {
@@ -69,10 +67,11 @@ export function Guild() {
               </p>
               <div className="mt-8 grid gap-5 text-sm leading-relaxed text-smoke md:grid-cols-2 md:text-base">
                 <p>
-                  Media Guild is the student film and media collective of Sri
-                  Shakthi Institute of Engineering and Technology, Coimbatore.
-                  We make films, cover the campus, design the posters, run the
-                  screens.
+                  Media Guild is the student media collective of Sri Shakthi
+                  Institute of Engineering and Technology, Coimbatore. Across
+                  six official domains, we shoot the stills and footage, cut the
+                  films, host the evenings, direct the stories and build the
+                  frames between.
                 </p>
                 <p>
                   We also host{" "}

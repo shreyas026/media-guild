@@ -10,7 +10,7 @@ A cinematic, eight-chapter single-page experience plus a dedicated festival rout
 
 - **The Guild** — who the collective is
 - **The Creed** — the standing order: follow your passion
-- **The Work** — seven practice areas in a horizontal gallery
+- **The Work** — the six official Guild domains in a horizontal gallery
 - **Nizhalpadavi** — the national-level short film festival
 - **The People** — the room, organised by craft rather than unverified names
 - **The Mark** — the supplied OG crest transforming into the bone/crimson Gen Z cut

@@ -8,7 +8,7 @@ export function People() {
       <div className="shell">
         <ChapterHeader
           number="05"
-          kicker="Seven kinds of attention"
+          kicker="Six kinds of attention"
           title={[
             "The room",
             <span key="people" className="text-crimson">
@@ -19,7 +19,7 @@ export function People() {
             <>
               A crew is not a list of job titles.
               <br />
-              It is seven ways of seeing, in one room.
+              It is six ways of seeing, in one room.
             </>
           }
         />

@@ -38,7 +38,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Media Guild — Film, Photography & Nizhalpadavi | SIET",
+    default: "Media Guild — Media Collective & Nizhalpadavi | SIET",
     template: "%s — Media Guild",
   },
   description: site.description,
@@ -52,6 +52,13 @@ export const metadata: Metadata = {
     "Coimbatore",
     "short film",
     "media club",
+    "photography",
+    "videography",
+    "video editing",
+    "hosting",
+    "direction",
+    "VFX",
+    "motion graphics",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -61,7 +68,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: site.name,
-    title: "Media Guild — Film, Photography & Nizhalpadavi",
+    title: "Media Guild — Media Collective & Nizhalpadavi",
     description: site.description,
     images: [
       {
@@ -74,7 +81,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Media Guild — Film, Photography & Nizhalpadavi",
+    title: "Media Guild — Media Collective & Nizhalpadavi",
     description: site.description,
     images: ["/media/hero/projector.jpg"],
   },

@@ -1,7 +1,6 @@
 /**
- * Official Media Guild domains used by the On-Duty portal.
- * Kept separate from content/divisions.ts, which drives the public site's
- * creative practice areas.
+ * Official Media Guild domains, shared by the On-Duty portal and the public
+ * site's practice areas (content/divisions.ts mirrors this list).
  */
 export type PortalDomain = {
   slug: string;

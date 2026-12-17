@@ -18,13 +18,13 @@ export const seats: Seat[] = [
     role: "Direction",
     department: "Story & Production",
     description:
-      "Holds the film in their head before it exists anywhere else. Sets the tone, protects the story, calls the cut.",
+      "Holds the film in their head before it exists anywhere else. Shapes the story, plans the shot, protects the tone and calls the cut.",
     persona:
       "The one who sees the whole film before a single frame exists.",
   },
   {
     index: "02",
-    role: "Cinematography",
+    role: "Videography",
     department: "Camera & Light",
     description:
       "Translates a sentence into a frame. Chooses the lens, shapes the light, decides what the audience is allowed to see.",
@@ -33,7 +33,16 @@ export const seats: Seat[] = [
   },
   {
     index: "03",
-    role: "Editing",
+    role: "Photography",
+    department: "Stills & Archive",
+    description:
+      "Catches the frame that survives the applause. Covers events, portraits and the institutional archive one decisive moment at a time.",
+    persona:
+      "The one who finds the moment everyone else walked past.",
+  },
+  {
+    index: "04",
+    role: "Video Editing",
     department: "Post-Production",
     description:
       "Finds the film inside the footage. Builds rhythm, removes noise, and knows exactly when to hold a shot.",
@@ -41,40 +50,22 @@ export const seats: Seat[] = [
       "The one who finds the film hiding inside the footage.",
   },
   {
-    index: "04",
-    role: "Sound",
-    department: "Sound & Music",
-    description:
-      "Builds the room the audience cannot see. Location sound, music, voice and the silence between them.",
-    persona:
-      "The one who builds the room you cannot see.",
-  },
-  {
     index: "05",
-    role: "Writing",
-    department: "Story",
+    role: "Hosting",
+    department: "Stage & Voice",
     description:
-      "Starts everything with a page. Loglines, scripts, treatments, subtitles and the argument for why this story matters.",
+      "Holds the room. Anchors the evening, asks the next question and gives the work a voice in front of an audience.",
     persona:
-      "The one who starts the argument on paper.",
+      "The one who makes the room lean in.",
   },
   {
     index: "06",
-    role: "Design",
-    department: "Art & Identity",
+    role: "VFX & Motion Graphics",
+    department: "Art & Motion",
     description:
-      "Makes the work recognisable before it is played. Posters, titles, thumbnails, social cuts and the Guild's visual voice.",
+      "Builds what the camera cannot see. VFX, motion graphics, titles and visual design that carry the Guild's stories further.",
     persona:
-      "The one who makes you look before you press play.",
-  },
-  {
-    index: "07",
-    role: "Production",
-    department: "Operations",
-    description:
-      "Owns the schedule, the set, the permissions and the calm. Every frame on screen is backed by a hundred decisions off it.",
-    persona:
-      "The one who keeps the whole room standing.",
+      "The one who makes the impossible look effortless.",
   },
 ];
 

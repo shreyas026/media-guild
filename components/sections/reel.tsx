@@ -26,6 +26,8 @@ import { Reveal } from "@/components/ui/reveal";
 // These cue points mirror the timeline in scripts/reel/reel.mjs.
 const STREAM_START = 3.2;
 const STREAM_LEN = 1.85;
+const CONVERGE_START = STREAM_START + divisions.length * STREAM_LEN;
+const LOGO_START = CONVERGE_START + 1.65;
 const REEL_DURATION = 23;
 
 const streams = divisions.map((division, index) => ({
@@ -40,9 +42,9 @@ const cueSheet = [
     time: stream.start,
     text: `${stream.index} ${stream.title} — ${stream.line}`,
   })),
-  { time: 16.15, text: "SEVEN STREAMS / ONE GUILD — the assembly" },
+  { time: CONVERGE_START, text: "SIX STREAMS / ONE GUILD — the assembly" },
   {
-    time: 17.8,
+    time: LOGO_START,
     text: "THE OFFICIAL MEDIA COLLECTIVE OF SIET — The story behind the story",
   },
   { time: 23, text: "End of ident" },
@@ -285,7 +287,7 @@ export function Reel() {
               id="reel-title"
               className="display text-[clamp(3rem,8.6vw,8.25rem)] leading-[0.82] text-bone"
             >
-              Seven streams.
+              Six streams.
               <br />
               <span className="text-stroke">One signal.</span>
             </h2>
@@ -293,8 +295,8 @@ export function Reel() {
 
           <Reveal className="lg:col-span-4" delay={0.1}>
             <p className="editorial text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] text-bone">
-              Before chapter one, a 23-second pass through every practice area
-              — resolved into the official mark.
+              Before chapter one, a 23-second pass through all six domains —
+              resolved into the official mark.
             </p>
             <p className="mt-4 text-xs leading-relaxed text-smoke-dim">
               No dialogue. Original score. Sound on by default.
@@ -322,7 +324,7 @@ export function Reel() {
               poster="/media/reel/reel-00-poster.jpg"
               preload="none"
               playsInline
-              aria-label="Reel 00 — The Reveal, a 23-second brand ident by Media Guild."
+              aria-label="Reel 00 — The Reveal, a 23-second brand ident by Media Guild across its six official domains."
               aria-describedby="reel-description"
               onClick={togglePlay}
               onLoadedMetadata={(event) => {
@@ -491,15 +493,16 @@ export function Reel() {
           <Reveal className="lg:col-span-4">
             <p className="label text-crimson">The ident</p>
             <p className="editorial mt-5 text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.12] text-bone">
-              One mark, arrived at seven different ways.
+              One mark, arrived at six different ways.
             </p>
             <p
               id="reel-description"
               className="mt-5 max-w-[40ch] text-sm leading-relaxed text-smoke"
             >
-              Reel 00 moves through every practice area in the Guild — film,
-              camera, stills, post, sound, writing and broadcast — then
-              collapses the seven frames into the official lockup.
+              Reel 00 moves through all six Guild domains — photography,
+              videography, video editing, hosting, direction, and VFX &amp;
+              motion graphics — then collapses the six frames into the official
+              lockup.
             </p>
             <p className="mt-6 border-l border-crimson/70 pl-4 text-xs leading-relaxed text-smoke-dim">
               Art direction note: the stream images are illustrative. This
@@ -521,7 +524,7 @@ export function Reel() {
           <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
             <div className="flex items-baseline justify-between gap-4">
               <p className="label whitespace-nowrap">
-                Seven streams / one guild
+                Six streams / one guild
               </p>
               <p className="label shrink-0 text-smoke-dim">
                 <span className="sm:hidden">Jump</span>

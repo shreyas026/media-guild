@@ -161,8 +161,8 @@ export function CrewGrid() {
                 a story<span className="text-bone">.</span>
               </h3>
               <p className="mt-4 max-w-[32ch] text-xs leading-relaxed text-ink/70">
-                If you write, shoot, cut, design, record or simply refuse to
-                stop looking — there is a seat in this room for you.
+                If you photograph, film, cut, host, direct, design or simply
+                refuse to stop looking — there is a seat in this room for you.
               </p>
             </div>
 

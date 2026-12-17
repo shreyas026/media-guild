@@ -28,7 +28,7 @@ export function Credits() {
                 The room is open.
               </p>
               <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-ink/70 md:text-base">
-                A short film, a photograph, a poster, a sound, a story worth
+                A photograph, a film, an edit, a poster, a stage, a story worth
                 pointing a camera at. If you are a student at SIET — or a
                 filmmaker passing through Coimbatore — start with a message.
               </p>

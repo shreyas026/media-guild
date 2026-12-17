@@ -8,15 +8,15 @@ export function Work() {
       <div className="shell-wide">
         <ChapterHeader
           number="03"
-          kicker="Seven ways to tell a story"
-          title={["Seven ways", "to tell a story."]}
+          kicker="Six ways to tell a story"
+          title={["Six ways", "to tell a story."]}
           aside={
             <>
-              Film, photography, cinematography,
+              Photography, videography, video editing,
               <br />
-              post, sound, writing, design.
+              hosting, direction, VFX &amp; motion graphics.
               <br />
-              One crew. Seven doors.
+              One crew. Six doors.
             </>
           }
         />

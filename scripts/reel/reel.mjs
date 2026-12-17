@@ -21,6 +21,7 @@ const ROOT = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const FONT_DIR = path.join(ROOT, "scripts", "reel", "fonts");
 const CACHE_DIR = path.join(ROOT, "scripts", "reel", ".cache");
 const TMP_DIR = path.join(ROOT, "scripts", "reel", ".tmp");
+const MASTER_DIR = path.join(ROOT, "scripts", "reel", "master");
 const OUT_DIR = path.join(ROOT, "public", "media", "reel");
 const PREVIEW_DIR = path.join(ROOT, "scripts", "reel", "preview");
 
@@ -43,26 +44,6 @@ const C = {
 const STREAMS = [
   {
     n: "01",
-    title: ["Film &", "Direction"],
-    size: 166,
-    line: "From first logline to final export.",
-    caps: ["Short films", "Direction", "Production", "Festival entries"],
-    image: "public/media/work/clapper.jpg",
-    layout: 0,
-    detail: "clapper",
-  },
-  {
-    n: "02",
-    title: ["Cinematography"],
-    size: 138,
-    line: "Light is the first language.",
-    caps: ["Camera", "Lighting", "Grip", "Colour"],
-    image: "public/media/work/gimbal.jpg",
-    layout: 1,
-    detail: "brackets",
-  },
-  {
-    n: "03",
     title: ["Photography"],
     size: 156,
     line: "The frame that survives the applause.",
@@ -72,42 +53,52 @@ const STREAMS = [
     detail: "exposure",
   },
   {
-    n: "04",
-    title: ["Editing", "& Post"],
+    n: "02",
+    title: ["Videography"],
+    size: 138,
+    line: "Light is the first language.",
+    caps: ["Camera", "Lighting", "Grip", "On-location"],
+    image: "public/media/work/gimbal.jpg",
+    layout: 1,
+    detail: "brackets",
+  },
+  {
+    n: "03",
+    title: ["Video", "Editing"],
     size: 148,
     line: "The story is rewritten in the timeline.",
-    caps: ["Edit", "Colour", "Titles", "Delivery"],
+    caps: ["Edit", "Colour", "Post-production", "Delivery"],
     image: "public/media/work/edit.jpg",
     layout: 3,
     detail: "timeline",
   },
   {
-    n: "05",
-    title: ["Sound", "& Music"],
-    size: 166,
-    line: "The half of cinema you feel first.",
-    caps: ["Location sound", "Score", "Voice", "Mix"],
-    image: "public/media/work/sound.jpg",
+    n: "04",
+    title: ["Hosting"],
+    size: 176,
+    line: "The Guild's voice in the room.",
+    caps: ["Anchoring", "Stage", "Interviews", "Live events"],
+    image: "public/media/work/stage.jpg",
     layout: 4,
     detail: "waveform",
   },
   {
-    n: "06",
-    title: ["Writing", "& Story"],
-    size: 166,
-    line: "Structure first. Poetry second.",
-    caps: ["Screenwriting", "Treatments", "Subtitles", "Copy"],
-    image: "public/media/work/projector.jpg",
+    n: "05",
+    title: ["Direction"],
+    size: 176,
+    line: "From first logline to final export.",
+    caps: ["Story", "Scripting", "Shot planning", "Creative direction"],
+    image: "public/media/work/clapper.jpg",
     layout: 5,
-    detail: "cursor",
+    detail: "clapper",
   },
   {
-    n: "07",
-    title: ["Design", "& Broadcast"],
-    size: 166,
-    line: "The Guild's voice outside the frame.",
-    caps: ["Posters", "Social", "Live coverage", "Screens"],
-    image: "public/media/work/stage.jpg",
+    n: "06",
+    title: ["VFX &", "Motion Graphics"],
+    size: 122,
+    line: "The frame beyond the frame.",
+    caps: ["VFX", "Motion graphics", "Titles", "Visual design"],
+    image: "public/media/work/projector.jpg",
     layout: 6,
     detail: "chips",
   },
@@ -125,10 +116,10 @@ const LAYOUTS = [
 
 const STREAM_START = 3.2;
 const STREAM_LEN = 1.85;
-const CONVERGE_START = STREAM_START + STREAMS.length * STREAM_LEN; // 16.15
-const LOGO_START = 17.8;
+const CONVERGE_START = STREAM_START + STREAMS.length * STREAM_LEN; // 14.3
+const LOGO_START = CONVERGE_START + 1.65; // 15.95
 
-for (const dir of [FONT_DIR, CACHE_DIR, TMP_DIR, OUT_DIR, PREVIEW_DIR]) {
+for (const dir of [FONT_DIR, CACHE_DIR, TMP_DIR, MASTER_DIR, OUT_DIR, PREVIEW_DIR]) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
@@ -426,7 +417,7 @@ function progressRail(ctx, active, localT = 0) {
   const width = (W - GUT * 2 - totalGap) / STREAMS.length;
 
   ctx.save();
-  tracked(ctx, "07 STREAMS", GUT, H - 70, {
+  tracked(ctx, "06 STREAMS", GUT, H - 70, {
     size: 12,
     tracking: 3,
     color: hexA(C.bone, 0.44),
@@ -558,7 +549,7 @@ function drawTitle(ctx, t) {
   const shift = exit * -36;
 
   // Vertical stream index.
-  tracked(ctx, "SEVEN STREAMS", W - GUT, 240, {
+  tracked(ctx, "SIX STREAMS", W - GUT, 240, {
     size: 13,
     tracking: 4,
     color: hexA(C.crimson, 0.9),
@@ -617,7 +608,7 @@ function drawTitle(ctx, t) {
   const rule = easeOutExpo(seg(local, 0.36, 0.88));
   line(ctx, GUT, 712, GUT + 860 * rule, 712, hexA(C.crimson, 0.85), 2);
 
-  tracked(ctx, "SEVEN STREAMS / ONE GUILD / 24 FPS", GUT, 760, {
+  tracked(ctx, "SIX STREAMS / ONE GUILD / 24 FPS", GUT, 760, {
     size: 14,
     tracking: 3.2,
     color: hexA(C.bone, 0.52),
@@ -635,7 +626,7 @@ function drawTitle(ctx, t) {
 // Streams
 // ---------------------------------------------------------------------------
 
-function drawFilmDetail(ctx, localT, layout) {
+function drawFilmDetail(ctx, layout) {
   const x = layout.align === "right" ? GUT : W - GUT - 250;
   const y = 180;
   ctx.save();
@@ -659,7 +650,7 @@ function drawFilmDetail(ctx, localT, layout) {
   });
 }
 
-function drawFocusBrackets(ctx, localT) {
+function drawFocusBrackets(ctx) {
   const cx = W / 2;
   const cy = H / 2 + 30;
   const size = 170;
@@ -697,11 +688,16 @@ function drawFocusBrackets(ctx, localT) {
 function drawTimeline(ctx, localT) {
   const x = W - GUT - 560;
   const y = 176;
-  const widths = [92, 44, 120, 66, 100, 58, 80];
+  const widths = [92, 44, 120, 66, 100, 58];
   let cursor = x;
   ctx.save();
   widths.forEach((w, index) => {
-    const isActive = index === Math.min(6, Math.floor(localT / (STREAM_LEN / 7)));
+    const isActive =
+      index ===
+      Math.min(
+        widths.length - 1,
+        Math.floor(localT / (STREAM_LEN / widths.length)),
+      );
     ctx.fillStyle = isActive ? hexA(C.crimson, 0.6) : hexA(C.bone, 0.1);
     ctx.fillRect(cursor, y, w, 24);
     cursor += w + 5;
@@ -757,19 +753,11 @@ function drawWaveform(ctx, localT) {
     ctx.fillRect(x + i * 9, y - height / 2, 3, height);
   }
   ctx.restore();
-  tracked(ctx, "MIX / -14 LUFS", x, y + 74, {
+  tracked(ctx, "VOICE / LIVE", x, y + 74, {
     size: 10,
     tracking: 2,
     color: hexA(C.bone, 0.4),
   });
-}
-
-function drawCursor(ctx, localT, x, y) {
-  const blink = Math.sin(localT * 18) > 0 ? 1 : 0;
-  if (blink) {
-    ctx.fillStyle = hexA(C.crimson, 0.9);
-    ctx.fillRect(x, y - 38, 9, 42);
-  }
 }
 
 function drawChips(ctx) {
@@ -848,8 +836,8 @@ function drawStream(ctx, index, localT, t, images) {
   ctx.restore();
 
   // Stream-specific details.
-  if (stream.detail === "clapper") drawFilmDetail(ctx, localT, layout);
-  if (stream.detail === "brackets") drawFocusBrackets(ctx, localT);
+  if (stream.detail === "clapper") drawFilmDetail(ctx, layout);
+  if (stream.detail === "brackets") drawFocusBrackets(ctx);
   if (stream.detail === "exposure") drawExposure(ctx);
   if (stream.detail === "timeline") drawTimeline(ctx, localT);
   if (stream.detail === "waveform") drawWaveform(ctx, localT);
@@ -863,7 +851,7 @@ function drawStream(ctx, index, localT, t, images) {
   const lineY = titleY + lineHeight * (stream.title.length - 1) + 68;
   const capsY = lineY + 106;
 
-  tracked(ctx, `STREAM ${stream.n} / 07`, x, titleY - titleSize * 1.02 - 18, {
+  tracked(ctx, `STREAM ${stream.n} / 06`, x, titleY - titleSize * 1.02 - 18, {
     size: 13,
     tracking: 4,
     color: C.crimson,
@@ -892,7 +880,7 @@ function drawStream(ctx, index, localT, t, images) {
   ctx.restore();
 
   const lineReveal = easeOutCubic(seg(localT, 0.2, 0.62));
-  const lineWidth = tracked(
+  tracked(
     ctx,
     stream.line,
     x + drift,
@@ -906,10 +894,6 @@ function drawStream(ctx, index, localT, t, images) {
       alpha: alpha * lineReveal,
     },
   );
-
-  if (stream.detail === "cursor") {
-    drawCursor(ctx, localT, x + drift + lineWidth + 18, lineY + drift);
-  }
 
   const capsAlpha = alpha * seg(localT, 0.32, 0.7);
   const capsWidth = tracked(ctx, stream.caps.join("   /   "), x + drift, capsY + drift, {
@@ -932,7 +916,7 @@ function drawStream(ctx, index, localT, t, images) {
     );
   }
 
-  metaBar(ctx, t, `STREAM ${stream.n} / 07`, timecode(t), alpha);
+  metaBar(ctx, t, `STREAM ${stream.n} / 06`, timecode(t), alpha);
   progressRail(ctx, index, localT);
   corners(ctx, 0.2);
 
@@ -1002,7 +986,7 @@ function drawConvergence(ctx, localT, images) {
     ctx.restore();
   }
 
-  tracked(ctx, "SEVEN STREAMS", W / 2, 154, {
+  tracked(ctx, "SIX STREAMS", W / 2, 154, {
     size: 24,
     tracking: 8,
     color: hexA(C.bone, 0.72),
@@ -1164,7 +1148,7 @@ function drawLogo(ctx, localT, images) {
     color: hexA(C.bone, 0.46),
     alpha: endAlpha,
   });
-  tracked(ctx, "REEL 00 / 07 STREAMS", W - GUT, H - 70, {
+  tracked(ctx, "REEL 00 / 06 STREAMS", W - GUT, H - 70, {
     size: 12,
     tracking: 3,
     color: hexA(C.bone, 0.46),
@@ -1462,7 +1446,7 @@ async function renderStills(images, times) {
 
 async function renderVideo(images) {
   const audioFile = path.join(TMP_DIR, "reel-00.wav");
-  const output = path.join(OUT_DIR, "reel-00.mp4");
+  const output = path.join(MASTER_DIR, "reel-00-master.mp4");
   console.log("scoring reel...");
   buildAudio(audioFile);
 
@@ -1527,6 +1511,103 @@ async function renderVideo(images) {
   console.log(`\nwrote ${output}`);
 }
 
+function runFfmpeg(args) {
+  return new Promise((resolve, reject) => {
+    const encoder = spawn(ffmpegPath, args, {
+      stdio: ["ignore", "ignore", "inherit"],
+    });
+    encoder.on("close", (code) =>
+      code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`)),
+    );
+    encoder.on("error", reject);
+  });
+}
+
+async function encodeWeb() {
+  const master = path.join(MASTER_DIR, "reel-00-master.mp4");
+  const targets = [
+    {
+      name: "reel-00-1080.mp4",
+      pass: "pass1080",
+      scale: null,
+      level: "4.1",
+      bitrate: "1850k",
+      maxrate: "2600k",
+      bufsize: "3800k",
+    },
+    {
+      name: "reel-00-720.mp4",
+      pass: "pass720",
+      scale: "1280:720",
+      level: "3.1",
+      bitrate: "1700k",
+      maxrate: "2400k",
+      bufsize: "3400k",
+    },
+  ];
+
+  console.log("encoding web versions...");
+  for (const target of targets) {
+    const passLog = path.join(TMP_DIR, target.pass);
+    const baseArgs = [
+      "-y",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-i",
+      master,
+      ...(target.scale ? ["-vf", `scale=${target.scale}`] : []),
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-b:v",
+      target.bitrate,
+      "-maxrate",
+      target.maxrate,
+      "-bufsize",
+      target.bufsize,
+      "-profile:v",
+      "high",
+      "-level",
+      target.level,
+      "-pix_fmt",
+      "yuv420p",
+    ];
+
+    await runFfmpeg([
+      ...baseArgs,
+      "-pass",
+      "1",
+      "-passlogfile",
+      passLog,
+      "-an",
+      "-f",
+      "null",
+      "-",
+    ]);
+    await runFfmpeg([
+      ...baseArgs,
+      "-pass",
+      "2",
+      "-passlogfile",
+      passLog,
+      "-c:a",
+      "aac",
+      "-b:a",
+      "128k",
+      "-movflags",
+      "+faststart",
+      path.join(OUT_DIR, target.name),
+    ]);
+
+    for (const suffix of ["-0.log", "-0.log.mbtree"]) {
+      fs.rmSync(passLog + suffix, { force: true });
+    }
+    console.log(`wrote ${path.join(OUT_DIR, target.name)}`);
+  }
+}
+
 async function renderPoster(images) {
   const time = 2.82;
   const canvas = createCanvas(W, H);
@@ -1557,4 +1638,5 @@ if (stillsArg) {
 } else {
   await renderVideo(images);
   await renderPoster(images);
+  await encodeWeb();
 }

@@ -6,7 +6,7 @@ export const site = {
   city: "Coimbatore",
   tagline: "The official media collective of SIET.",
   description:
-    "Media Guild is the student media collective of Sri Shakthi Institute of Engineering and Technology, Coimbatore. Film, photography, sound, design and the Nizhalpadavi Awards.",
+    "Media Guild is the student media collective of Sri Shakthi Institute of Engineering and Technology, Coimbatore. Photography, videography, video editing, hosting, direction, VFX & motion graphics — home of the Nizhalpadavi Awards.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   year: 2026,
   email: {
