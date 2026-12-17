@@ -1122,7 +1122,7 @@ function drawLogo(ctx, localT, images) {
   ctx.fillRect(0, 0, W, H);
 
   const logo = images.logo;
-  const targetW = 1010;
+  const targetW = 640;
   const targetH = (logo.height / logo.width) * targetW;
   const reveal = easeOutExpo(clamp(p / 1.2));
   const alpha = clamp(p / 0.3);
@@ -1385,7 +1385,7 @@ function buildAudio(file) {
     tick(start, 0.06, index % 2 === 0 ? -0.5 : 0.5);
   });
 
-  // Build to the crest.
+  // Build to the mark.
   add(CONVERGE_START + 0.1, (t) => {
     const duration = 1.4;
     if (t > duration) return 0;
@@ -1397,7 +1397,7 @@ function buildAudio(file) {
     );
   });
 
-  // Crest reveal.
+  // Mark reveal.
   boom(LOGO_START + 0.12, 0.65, 92, 30, 1.5);
   chord(LOGO_START + 0.16, [146.832, 220, 293.665, 349.228], 0.07, 0.44);
   chord(LOGO_START + 0.9, [587.33, 880], 0.018, 0.7);

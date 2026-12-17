@@ -19,16 +19,16 @@ export function Mark() {
           number="06"
           kicker={brand.kicker}
           title={[
-            "OG to",
-            <span key="genz" className="text-crimson">
-              Gen Z.
+            "One mark.",
+            <span key="cuts" className="text-crimson">
+              Two cuts.
             </span>,
           ]}
           aside={
             <>
-              One mark. Two cuts.
+              Colour artwork on paper.
               <br />
-              The source artwork is never redrawn.
+              Crimson and bone on the dark screen.
             </>
           }
         />

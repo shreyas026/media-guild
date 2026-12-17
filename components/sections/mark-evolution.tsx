@@ -91,7 +91,7 @@ export function MarkEvolution() {
     <div ref={scope}>
       <div className="mb-3 grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-4">
         <p ref={ogLabel} className="label whitespace-nowrap text-bone/70">
-          OG / source
+          Colour / source
         </p>
         <div className="relative h-px overflow-hidden bg-bone/15">
           <div
@@ -100,7 +100,7 @@ export function MarkEvolution() {
           />
         </div>
         <p ref={genLabel} className="label whitespace-nowrap text-bone/70">
-          Gen Z / cut
+          Dark / cut
         </p>
       </div>
 
@@ -108,11 +108,11 @@ export function MarkEvolution() {
         <div
           ref={stage}
           role="img"
-          aria-label="The original Media Guild crest on paper transitions into the crimson and bone Gen Z cut on a dark screen."
+          aria-label="The full-colour Media Guild logo on paper transitions into the crimson and bone dark-screen cut."
           className="group relative aspect-square w-full touch-pan-y select-none overflow-hidden border border-bone/15 bg-ink shadow-[0_40px_120px_-60px_rgba(234,0,73,0.5)] sm:aspect-[4/3] xl:aspect-[5/4]"
           style={{ "--reveal": "0%" } as CSSProperties}
         >
-          {/* OG source: the supplied artwork on a paper lightbox. */}
+          {/* Colour source: the supplied artwork on a paper lightbox. */}
           <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#fffdf8_0%,#f2eadc_52%,#dfd4c2_100%)]">
             <div className="absolute inset-0 p-[8%]">
               <div className="relative h-full w-full">
@@ -137,7 +137,7 @@ export function MarkEvolution() {
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#d8cbb7]/60 to-transparent" />
           </div>
 
-          {/* Gen Z cut: the same artwork, graded for the dark screen. */}
+          {/* Dark-screen cut: the same artwork, graded for the dark UI. */}
           <div
             className="absolute inset-0 bg-ink"
             style={MASK_STYLE}

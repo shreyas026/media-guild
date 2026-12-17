@@ -99,7 +99,7 @@ export function Entries() {
         <div className="shell py-14 md:py-20">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Logo variant="lockup" className="w-52 md:w-64" />
+              <Logo variant="lockup" className="w-36 md:w-44" />
               <p className="mt-6 max-w-[32ch] text-sm leading-relaxed text-smoke">
                 The official media collective of Sri Shakthi Institute of
                 Engineering and Technology, Coimbatore.

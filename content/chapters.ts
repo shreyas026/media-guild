@@ -46,7 +46,7 @@ export const chapters: Chapter[] = [
     id: "mark",
     number: "06",
     title: "The Mark",
-    kicker: "OG to Gen Z",
+    kicker: "One mark, two cuts",
     timecode: "00:58:03",
   },
   {

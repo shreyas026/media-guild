@@ -18,9 +18,9 @@ export function Logo({ variant = "mark", className, priority }: LogoProps) {
           : "/brand/media-guild-lockup-bone.png"
       }
       alt="Media Guild"
-      width={isMark ? 1200 : 1800}
-      height={isMark ? 470 : 916}
-      sizes={isMark ? "(min-width: 768px) 96px, 80px" : "(min-width: 768px) 300px, 240px"}
+      width={isMark ? 900 : 1200}
+      height={isMark ? 755 : 1147}
+      sizes={isMark ? "(min-width: 768px) 48px, 40px" : "(min-width: 768px) 192px, 160px"}
       loading={priority ? "eager" : "lazy"}
       className={cn("h-auto w-auto select-none", className)}
     />

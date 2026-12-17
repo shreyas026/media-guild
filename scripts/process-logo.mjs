@@ -1,186 +1,139 @@
-import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
+import fs from "node:fs";
 import path from "node:path";
+import { mkdir } from "node:fs/promises";
+import sharp from "sharp";
 
 const ROOT = process.cwd();
-const SRC = path.join(ROOT, "public/brand/original/media-guild-logo.jpg");
+const SRC = path.join(ROOT, "public/brand/original/media-guild-logo.png");
 const OUT = path.join(ROOT, "public/brand");
+const FAVICON = path.join(ROOT, "app/favicon.ico");
 
 const CRIMSON = [234, 0, 73];
+const CRIMSON_HI = [255, 99, 140];
+const CRIMSON_LO = [150, 0, 45];
 const BONE = [244, 239, 231];
+const BONE_HI = [255, 255, 255];
+const BONE_LO = [166, 164, 158];
+
+const LOCKUP_WIDTH = 1200;
+const MARK_WIDTH = 900;
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function mix(from, to, amount) {
+  return from.map((channel, index) => channel + (to[index] - channel) * amount);
+}
 
 await mkdir(OUT, { recursive: true });
 
-const { data, info } = await sharp(SRC)
+// The supplied artwork is a transparent PNG. Trim only its transparent padding;
+// the mark, wordmark and shading are carried through untouched.
+const trimmed = await sharp(SRC)
+  .trim({ threshold: 1 })
+  .png()
+  .toBuffer({ resolveWithObject: true });
+const { width, height } = trimmed.info;
+
+const { data } = await sharp(trimmed.data)
   .ensureAlpha()
   .raw()
   .toBuffer({ resolveWithObject: true });
 
-const { width, height, channels } = info;
-const total = width * height;
-
-const ink = new Uint8Array(total);
-for (let i = 0; i < total; i++) {
-  const min = Math.min(
-    data[i * channels],
-    data[i * channels + 1],
-    data[i * channels + 2],
-  );
-  ink[i] = min < 232 ? 1 : 0;
+// Find the horizontal divider rule between the MG mark and the wordmark.
+const rowCounts = new Int32Array(height);
+for (let y = 0; y < height; y++) {
+  let count = 0;
+  for (let x = 0; x < width; x++) {
+    if (data[(y * width + x) * 4 + 3] > 20) count++;
+  }
+  rowCounts[y] = count;
 }
 
-// Remove isolated JPEG speckles.
-const visited = new Uint8Array(total);
-const stack = new Int32Array(total);
-const component = new Int32Array(total);
-let compSize = 0;
-
-for (let start = 0; start < total; start++) {
-  if (!ink[start] || visited[start]) continue;
-
-  let top = 0;
-  stack[top++] = start;
-  visited[start] = 1;
-  compSize = 0;
-
-  while (top > 0) {
-    const p = stack[--top];
-    component[compSize++] = p;
-    const x = p % width;
-    const y = (p / width) | 0;
-
-    if (x > 0 && ink[p - 1] && !visited[p - 1]) {
-      visited[p - 1] = 1;
-      stack[top++] = p - 1;
+const bands = [];
+let bandStart = -1;
+for (let y = 0; y <= height; y++) {
+  const count = y < height ? rowCounts[y] : 0;
+  if (count > 0 && bandStart === -1) bandStart = y;
+  if (count === 0 && bandStart !== -1) {
+    let minCount = Number.POSITIVE_INFINITY;
+    for (let row = bandStart; row < y; row++) {
+      minCount = Math.min(minCount, rowCounts[row]);
     }
-    if (x < width - 1 && ink[p + 1] && !visited[p + 1]) {
-      visited[p + 1] = 1;
-      stack[top++] = p + 1;
-    }
-    if (y > 0 && ink[p - width] && !visited[p - width]) {
-      visited[p - width] = 1;
-      stack[top++] = p - width;
-    }
-    if (y < height - 1 && ink[p + width] && !visited[p + width]) {
-      visited[p + width] = 1;
-      stack[top++] = p + width;
-    }
-  }
-
-  if (compSize >= 28) {
-    for (let k = 0; k < compSize; k++) ink[component[k]] = 255;
-  } else {
-    for (let k = 0; k < compSize; k++) ink[component[k]] = 0;
+    bands.push({ start: bandStart, end: y - 1, height: y - bandStart, minCount });
+    bandStart = -1;
   }
 }
 
-// Crimson region, dilated slightly so anti-aliased fringes stay crimson.
-let crimson = new Uint8Array(total);
-for (let i = 0; i < total; i++) {
-  if (!ink[i]) continue;
-  const r = data[i * channels];
-  const g = data[i * channels + 1];
-  const b = data[i * channels + 2];
-  crimson[i] = r > 120 && r - g > 40 && r - b > 10 ? 1 : 0;
+const divider = bands.find(
+  (band) => band.height <= 30 && band.minCount >= width * 0.8,
+);
+if (!divider) {
+  throw new Error("Could not locate the divider rule in the logo artwork.");
 }
+const markHeight = divider.start;
 
-for (let pass = 0; pass < 2; pass++) {
-  const next = new Uint8Array(crimson);
-  for (let y = 1; y < height - 1; y++) {
-    for (let x = 1; x < width - 1; x++) {
-      const i = y * width + x;
-      if (!ink[i] || crimson[i]) continue;
-      if (
-        crimson[i - 1] ||
-        crimson[i + 1] ||
-        crimson[i - width] ||
-        crimson[i + width]
-      ) {
-        next[i] = 1;
-      }
-    }
-  }
-  crimson = next;
-}
+// Dark-screen cut: preserve the supplied alpha and gradients, mapping the red
+// ink to Guild crimson and the navy ink to bone so it reads on the dark site.
+const out = Buffer.alloc(width * height * 4);
 
-// Smooth the binary mask into an anti-aliased alpha channel.
-const alphaMask = Buffer.alloc(total);
-for (let i = 0; i < total; i++) alphaMask[i] = ink[i] ? 255 : 0;
-
-const blurred = await sharp(alphaMask, {
-  raw: { width, height, channels: 1 },
-})
-  .blur(1.1)
-  .raw()
-  .toBuffer();
-
-const out = Buffer.alloc(total * 4);
-for (let i = 0; i < total; i++) {
-  const a = Math.min(255, Math.round(blurred[i * 3] * 1.35));
-  if (a <= 1) continue;
-
-  const [cr, cg, cb] = crimson[i] ? CRIMSON : BONE;
-
+for (let i = 0; i < width * height; i++) {
   const o = i * 4;
-  out[o] = cr;
-  out[o + 1] = cg;
-  out[o + 2] = cb;
+  const r = data[o];
+  const g = data[o + 1];
+  const b = data[o + 2];
+  const a = data[o + 3];
+  if (a === 0) continue;
+
+  const isRed = r > g * 1.35 && r > b * 1.2;
+  const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  let color;
+
+  if (isRed) {
+    const factor = luma / 85;
+    color =
+      factor <= 1
+        ? mix(CRIMSON_LO, CRIMSON, clamp((factor - 0.55) / 0.45, 0, 1))
+        : mix(CRIMSON, CRIMSON_HI, clamp((factor - 1) / 0.65, 0, 1));
+  } else {
+    const factor = luma / 34.5;
+    color =
+      factor <= 1
+        ? mix(BONE_LO, BONE, clamp((factor - 0.82) / 0.18, 0, 1))
+        : mix(BONE, BONE_HI, clamp((factor - 1) / 0.7, 0, 1));
+  }
+
+  out[o] = Math.round(color[0]);
+  out[o + 1] = Math.round(color[1]);
+  out[o + 2] = Math.round(color[2]);
   out[o + 3] = a;
 }
 
-const full = sharp(out, { raw: { width, height, channels: 4 } }).trim({
-  threshold: 1,
-});
-
-const fullBuffer = await full.png().toBuffer();
-const fullMeta = await sharp(fullBuffer).metadata();
-const W = fullMeta.width ?? width;
-const H = fullMeta.height ?? height;
-
-await sharp(fullBuffer)
-  .resize({ width: 1800 })
+const lockupRaw = sharp(out, { raw: { width, height, channels: 4 } });
+const lockupMeta = await lockupRaw
+  .clone()
+  .resize({ width: LOCKUP_WIDTH })
   .png({ compressionLevel: 9 })
   .toFile(path.join(OUT, "media-guild-lockup-bone.png"));
 
-// Find the empty band between the MG mark and the MEDIA GUILD wordmark.
-const { data: fullRaw } = await sharp(fullBuffer)
-  .ensureAlpha()
-  .raw()
-  .toBuffer({ resolveWithObject: true });
-
-let bandStart = Math.round(H * 0.77);
-let minInk = Number.POSITIVE_INFINITY;
-for (let y = Math.round(H * 0.65); y < Math.round(H * 0.9); y++) {
-  let rowInk = 0;
-  for (let x = 0; x < W; x++) {
-    if (fullRaw[(y * W + x) * 4 + 3] > 8) rowInk++;
-  }
-  if (rowInk < minInk) {
-    minInk = rowInk;
-    bandStart = y;
-  }
-}
-
-const markBuffer = await sharp(fullBuffer)
-  .extract({ left: 0, top: 0, width: W, height: bandStart })
+const markRaw = await sharp(out, { raw: { width, height, channels: 4 } })
+  .extract({ left: 0, top: 0, width, height: markHeight })
   .trim({ threshold: 1 })
   .png()
   .toBuffer();
-
-await sharp(markBuffer)
-  .resize({ width: 1200 })
+const markMeta = await sharp(markRaw)
+  .resize({ width: MARK_WIDTH })
   .png({ compressionLevel: 9 })
   .toFile(path.join(OUT, "media-guild-mark-bone.png"));
 
-const markMeta = await sharp(markBuffer).metadata();
-
+// Square app icons derived from the MG mark on the site ink colour.
 const iconSize = 512;
-const inner = 380;
-const markScaled = await sharp(markBuffer)
+const inner = 416;
+const markScaled = await sharp(markRaw)
   .resize({ width: inner, height: inner, fit: "inside" })
   .toBuffer();
 const scaledMeta = await sharp(markScaled).metadata();
-
 const icon = await sharp({
   create: {
     width: iconSize,
@@ -200,13 +153,49 @@ const icon = await sharp({
   .toBuffer();
 
 await sharp(icon).toFile(path.join(OUT, "icon-512.png"));
-await sharp(icon).resize(180, 180).png().toFile(
-  path.join(OUT, "apple-icon-180.png"),
+await sharp(icon).resize(180, 180).png().toFile(path.join(OUT, "apple-icon-180.png"));
+
+// Build a multi-resolution PNG-compressed favicon.
+const faviconEntries = [];
+for (const size of [16, 32, 48, 64, 256]) {
+  faviconEntries.push({
+    size,
+    png: await sharp(icon).resize(size, size).png().toBuffer(),
+  });
+}
+const icoHeader = Buffer.alloc(6);
+icoHeader.writeUInt16LE(0, 0);
+icoHeader.writeUInt16LE(1, 2);
+icoHeader.writeUInt16LE(faviconEntries.length, 4);
+const icoDirectory = Buffer.alloc(16 * faviconEntries.length);
+let offset = 6 + icoDirectory.length;
+for (let i = 0; i < faviconEntries.length; i++) {
+  const entry = faviconEntries[i];
+  const at = i * 16;
+  icoDirectory.writeUInt8(entry.size >= 256 ? 0 : entry.size, at);
+  icoDirectory.writeUInt8(entry.size >= 256 ? 0 : entry.size, at + 1);
+  icoDirectory.writeUInt8(0, at + 2);
+  icoDirectory.writeUInt8(0, at + 3);
+  icoDirectory.writeUInt16LE(1, at + 4);
+  icoDirectory.writeUInt16LE(32, at + 6);
+  icoDirectory.writeUInt32LE(entry.png.length, at + 8);
+  icoDirectory.writeUInt32LE(offset, at + 12);
+  offset += entry.png.length;
+}
+fs.writeFileSync(
+  FAVICON,
+  Buffer.concat([
+    icoHeader,
+    icoDirectory,
+    ...faviconEntries.map((entry) => entry.png),
+  ]),
 );
 
+const sourceMeta = await sharp(SRC).metadata();
 console.log({
-  source: { width, height },
-  lockup: { width: W, height: H },
+  source: { width: sourceMeta.width, height: sourceMeta.height },
+  trimmed: { width, height },
   mark: { width: markMeta.width, height: markMeta.height },
-  bandStart,
+  lockup: { width: lockupMeta.width, height: lockupMeta.height },
+  divider,
 });

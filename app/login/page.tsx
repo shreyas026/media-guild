@@ -53,11 +53,11 @@ async function LoginInner({ searchParams }: { searchParams: LoginSearchParams })
             <Image
               src="/brand/media-guild-lockup-bone.png"
               alt="Media Guild"
-              width={1800}
-              height={916}
-              sizes="220px"
+              width={1200}
+              height={1147}
+              sizes="120px"
               loading="eager"
-              className="h-14 w-auto"
+              className="h-20 w-auto"
             />
           </Link>
           <Link

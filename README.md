@@ -13,7 +13,7 @@ A cinematic, eight-chapter single-page experience plus a dedicated festival rout
 - **The Work** — the seven official Guild domains in a horizontal gallery
 - **Nizhalpadavi** — the national-level short film festival
 - **The People** — the room, organised by craft rather than unverified names
-- **The Mark** — the supplied OG crest transforming into the bone/crimson Gen Z cut
+- **The Mark** — the supplied logo in colour transforming into the crimson/bone dark-screen cut
 - **Behind the Frame** — the unglamorous work that makes a frame possible
 - **End Credits** — how to reach the Guild
 
@@ -87,19 +87,19 @@ components/
   ui/                      buttons, logo, reveals, parallax, marquees
 content/                   site, chapter, team, film and festival data
 lib/                       GSAP, hooks and shared helpers
-public/brand/              official crest, lockups, favicons and OG source
+public/brand/              official logo, lockups, favicons and colour source
 public/media/              graded stills and Reel 00 encodes
 scripts/                   reproducible media and reel render pipeline
 ```
 
 ## Brand and media notes
 
-The official crest is used **as supplied** and is never redrawn or replaced. The site prepares two transparent/dark-screen cuts of the same artwork:
+The official logo is used **as supplied** and is never redrawn or replaced. The site prepares transparent and dark-screen cuts of the same artwork:
 
-- OG source: navy and crimson on paper (`public/brand/original/media-guild-logo.jpg`)
-- Gen Z cut: bone and crimson for the dark screen (`public/brand/media-guild-lockup-bone.png`)
+- Colour source: red and navy transparent PNG (`public/brand/original/media-guild-logo.png`)
+- Dark-screen cut: crimson and bone for the dark UI (`public/brand/media-guild-lockup-bone.png`)
 
-The Mark chapter animates between the two with a soft-edged reveal rather than a slider.
+The Mark chapter animates between the colour artwork on paper and the dark-screen cut with a soft-edged reveal rather than a slider.
 
 Some stills on the site are **visual art direction**, not event documentation. The UI labels those images accordingly. Team names and portraits are withheld until the current roster and consent are confirmed; the People chapter is organised by craft. Festival facts are limited to public, verifiable information.
 

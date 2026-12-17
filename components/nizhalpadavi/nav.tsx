@@ -52,7 +52,7 @@ export function NizhalpadaviNav({ portal }: { portal?: ReactNode }) {
           className="group flex shrink-0 items-center gap-3"
           aria-label="Media Guild — home"
         >
-          <Logo className="h-7 w-auto transition-opacity duration-300 group-hover:opacity-70 md:h-8" />
+          <Logo className="h-8 w-auto transition-opacity duration-300 group-hover:opacity-70 md:h-9" />
           <span className="hidden flex-col gap-1 font-mono text-[9px] uppercase leading-none tracking-[0.18em] sm:flex">
             <span className="text-bone">Media Guild</span>
             <span className="text-smoke-dim">Nizhalpadavi / Archive</span>

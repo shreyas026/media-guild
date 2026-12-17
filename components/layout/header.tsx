@@ -61,7 +61,7 @@ export function Header({ portal }: { portal?: ReactNode }) {
             className="group flex shrink-0 items-center gap-3"
             aria-label="Media Guild — back to top"
           >
-            <Logo className="h-7 w-auto transition-opacity duration-300 group-hover:opacity-70 md:h-8" />
+            <Logo className="h-8 w-auto transition-opacity duration-300 group-hover:opacity-70 md:h-9" />
             <span className="hidden flex-col gap-1 font-mono text-[9px] uppercase leading-none tracking-[0.18em] sm:flex">
               <span className="text-bone">Media Guild</span>
               <span className="text-smoke-dim">SIET / Coimbatore</span>
@@ -121,7 +121,7 @@ export function Header({ portal }: { portal?: ReactNode }) {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="shell-wide flex items-center justify-between py-5">
-              <Logo className="h-8 w-auto" />
+              <Logo className="h-9 w-auto" />
               <button
                 type="button"
                 onClick={close}

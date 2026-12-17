@@ -54,11 +54,11 @@ export async function PortalChrome({
               <Image
                 src="/brand/media-guild-mark-bone.png"
                 alt="Media Guild"
-                width={1200}
-                height={470}
+                width={900}
+                height={755}
                 sizes="48px"
                 loading="eager"
-                className="h-8 w-auto"
+                className="h-9 w-auto"
               />
               <span className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-smoke">
                 Guild Portal
@@ -110,8 +110,8 @@ export function PortalLoading() {
         <Image
           src="/brand/media-guild-mark-bone.png"
           alt="Media Guild"
-          width={1200}
-          height={470}
+          width={900}
+          height={755}
           sizes="80px"
           className="mx-auto h-12 w-auto opacity-80"
         />

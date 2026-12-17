@@ -101,7 +101,7 @@ export function Credits() {
         <div className="shell py-14 md:py-20">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Logo variant="lockup" className="w-56 md:w-72" />
+              <Logo variant="lockup" className="w-40 md:w-48" />
               <p className="mt-6 max-w-[34ch] text-sm leading-relaxed text-smoke">
                 The official media collective of Sri Shakthi Institute of
                 Engineering and Technology, Coimbatore.

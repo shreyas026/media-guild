@@ -298,7 +298,7 @@ export function Intro() {
         </header>
 
         <div className="flex flex-1 flex-col items-center justify-center py-8">
-          <div data-intro-stage className="relative w-[min(78vw,34rem)]">
+          <div data-intro-stage className="relative w-[min(72vw,22rem)]">
             <svg
               data-intro-ring
               aria-hidden
@@ -341,7 +341,7 @@ export function Intro() {
               />
             </svg>
 
-            <div className="relative aspect-[1800/916] w-full overflow-hidden">
+            <div className="relative aspect-[1200/1147] w-full overflow-hidden">
               <div aria-hidden className="absolute inset-0 flex">
                 {Array.from({ length: STRIPS }).map((_, index) => (
                   <div
@@ -352,9 +352,9 @@ export function Intro() {
                     <Image
                       src={LOCKUP}
                       alt=""
-                      width={1800}
-                      height={916}
-                      sizes="(min-width: 768px) 544px, 78vw"
+                      width={1200}
+                      height={1147}
+                      sizes="(min-width: 768px) 352px, 72vw"
                       className="absolute top-0 w-auto max-w-none select-none"
                       style={{
                         left: `${-index * 100}%`,
@@ -371,9 +371,9 @@ export function Intro() {
                 ref={logo}
                 src={LOCKUP}
                 alt="Media Guild"
-                width={1800}
-                height={916}
-                sizes="(min-width: 768px) 544px, 78vw"
+                width={1200}
+                height={1147}
+                sizes="(min-width: 768px) 352px, 72vw"
                 loading="eager"
                 data-intro-lockup
                 onLoad={() => setAssetReady(true)}
