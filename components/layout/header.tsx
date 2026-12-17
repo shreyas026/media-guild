@@ -2,13 +2,13 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { nav, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/ui/logo";
 import { Magnetic } from "@/components/ui/magnetic";
 
-export function Header() {
+export function Header({ portal }: { portal?: ReactNode }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -85,6 +85,7 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-3">
+            {portal}
             <Magnetic className="hidden md:inline-flex">
               <a
                 href="#credits"

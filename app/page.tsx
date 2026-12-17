@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Intro } from "@/components/layout/intro";
 import { Cursor } from "@/components/layout/cursor";
 import { Grain } from "@/components/layout/grain";
 import { Header } from "@/components/layout/header";
+import { MemberPortalLink } from "@/components/layout/member-portal-link";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { Hero } from "@/components/sections/hero";
 import { Reel } from "@/components/sections/reel";
@@ -21,7 +23,13 @@ export default function Home() {
       <Grain />
       <Cursor />
       <Intro />
-      <Header />
+      <Header
+        portal={
+          <Suspense fallback={null}>
+            <MemberPortalLink />
+          </Suspense>
+        }
+      />
       <ScrollProgress />
 
       <main id="main">

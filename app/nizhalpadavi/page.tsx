@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Grain } from "@/components/layout/grain";
 import { Cursor } from "@/components/layout/cursor";
+import { MemberPortalLink } from "@/components/layout/member-portal-link";
 import { NizhalpadaviNav } from "@/components/nizhalpadavi/nav";
 import { NizhalpadaviHero } from "@/components/nizhalpadavi/hero";
 import { Name } from "@/components/nizhalpadavi/name";
@@ -36,7 +38,13 @@ export default function NizhalpadaviPage() {
     <SmoothScroll>
       <Grain />
       <Cursor />
-      <NizhalpadaviNav />
+      <NizhalpadaviNav
+        portal={
+          <Suspense fallback={null}>
+            <MemberPortalLink variant="nav" />
+          </Suspense>
+        }
+      />
 
       <main id="main">
         <span id="top" />

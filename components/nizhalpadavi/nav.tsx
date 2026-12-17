@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-export function NizhalpadaviNav() {
+export function NizhalpadaviNav({ portal }: { portal?: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
@@ -84,6 +84,7 @@ export function NizhalpadaviNav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {portal}
           <a
             href={site.social.instagram}
             target="_blank"

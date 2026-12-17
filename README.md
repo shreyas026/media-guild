@@ -41,6 +41,8 @@ Roles: `MEMBER`, `BEARER` (domain office bearer), `FACULTY` (Faculty In-charge /
 
 Portal routes: `/login`, `/portal`, `/portal/requests`, `/portal/requests/new`, `/portal/requests/[id]`, `/portal/requests/[id]/edit`, `/portal/approvals`, `/portal/coordinator`, `/portal/records`, `/portal/records/export`, `/portal/notifications`, `/portal/profile`, `/portal/admin/members`, `/portal/admin/members/[id]`, `/portal/admin/domains`, `/print/od/[id]`.
 
+The portal is not advertised publicly. Members reach it at `/portal` (which redirects to `/login`), and once signed in, a **Portal** link appears in the main site header and the Nizhalpadavi navigation for them only.
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack) and React 19
