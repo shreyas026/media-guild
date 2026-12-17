@@ -111,6 +111,13 @@ async function main() {
       })
       .returning();
 
+    await db.insert(users).values({
+      email: "test@mg.test",
+      name: "Demo Test User",
+      role: "ADMIN",
+      passwordHash,
+    });
+
     const [faculty] = await db
       .insert(users)
       .values({
@@ -886,6 +893,7 @@ async function main() {
     console.log("\nDemo accounts (all share the SEED_DEMO_PASSWORD from .env.local):");
     const accountLines = [
       ["Admin", "admin@mg.test"],
+      ["Test admin", "test@mg.test"],
       ["Faculty In-charge", "faculty@mg.test"],
       ["Photography bearer", "bearer.photo@mg.test"],
       ["Videography bearer", "bearer.video@mg.test"],
