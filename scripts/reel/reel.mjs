@@ -98,11 +98,34 @@ const STREAMS = [
     size: 122,
     line: "The frame beyond the frame.",
     caps: ["VFX", "Motion graphics", "Titles", "Visual design"],
-    image: "public/media/work/projector.jpg",
+    image: "public/media/work/crowd.jpg",
     layout: 6,
     detail: "chips",
   },
+  {
+    n: "07",
+    title: ["Graphic", "Design"],
+    size: 156,
+    line: "Ideas, given a form you can see.",
+    caps: ["Posters", "Branding", "Social graphics", "Typography"],
+    image: "public/media/work/projector.jpg",
+    layout: 0,
+    detail: "swatches",
+  },
 ];
+
+const STREAM_COUNT_WORD = {
+  1: "ONE",
+  2: "TWO",
+  3: "THREE",
+  4: "FOUR",
+  5: "FIVE",
+  6: "SIX",
+  7: "SEVEN",
+  8: "EIGHT",
+  9: "NINE",
+}[STREAMS.length] ?? String(STREAMS.length);
+const STREAM_COUNT_PAD = String(STREAMS.length).padStart(2, "0");
 
 const LAYOUTS = [
   { align: "left", x: GUT, titleY: 590, indexX: 1780, indexY: 462 },
@@ -116,8 +139,8 @@ const LAYOUTS = [
 
 const STREAM_START = 3.2;
 const STREAM_LEN = 1.85;
-const CONVERGE_START = STREAM_START + STREAMS.length * STREAM_LEN; // 14.3
-const LOGO_START = CONVERGE_START + 1.65; // 15.95
+const CONVERGE_START = STREAM_START + STREAMS.length * STREAM_LEN; // 16.15
+const LOGO_START = CONVERGE_START + 1.65; // 17.8
 
 for (const dir of [FONT_DIR, CACHE_DIR, TMP_DIR, MASTER_DIR, OUT_DIR, PREVIEW_DIR]) {
   fs.mkdirSync(dir, { recursive: true });
@@ -417,7 +440,7 @@ function progressRail(ctx, active, localT = 0) {
   const width = (W - GUT * 2 - totalGap) / STREAMS.length;
 
   ctx.save();
-  tracked(ctx, "06 STREAMS", GUT, H - 70, {
+  tracked(ctx, `${STREAM_COUNT_PAD} STREAMS`, GUT, H - 70, {
     size: 12,
     tracking: 3,
     color: hexA(C.bone, 0.44),
@@ -549,7 +572,7 @@ function drawTitle(ctx, t) {
   const shift = exit * -36;
 
   // Vertical stream index.
-  tracked(ctx, "SIX STREAMS", W - GUT, 240, {
+  tracked(ctx, `${STREAM_COUNT_WORD} STREAMS`, W - GUT, 240, {
     size: 13,
     tracking: 4,
     color: hexA(C.crimson, 0.9),
@@ -608,7 +631,7 @@ function drawTitle(ctx, t) {
   const rule = easeOutExpo(seg(local, 0.36, 0.88));
   line(ctx, GUT, 712, GUT + 860 * rule, 712, hexA(C.crimson, 0.85), 2);
 
-  tracked(ctx, "SIX STREAMS / ONE GUILD / 24 FPS", GUT, 760, {
+  tracked(ctx, `${STREAM_COUNT_WORD} STREAMS / ONE GUILD / 24 FPS`, GUT, 760, {
     size: 14,
     tracking: 3.2,
     color: hexA(C.bone, 0.52),
@@ -775,6 +798,39 @@ function drawChips(ctx) {
   });
 }
 
+function drawSwatches(ctx, localT) {
+  const x = W - GUT - 330;
+  const y = 188;
+  const colors = [C.crimson, C.bone, C.navy, "#6b7a99"];
+  colors.forEach((color, index) => {
+    const reveal = easeOutCubic(
+      seg(localT, 0.08 + index * 0.04, 0.5 + index * 0.04),
+    );
+    ctx.save();
+    ctx.globalAlpha = 0.86 * reveal;
+    ctx.fillStyle = color;
+    ctx.fillRect(x + index * 62, y + (1 - reveal) * 16, 50, 50);
+    ctx.strokeStyle = hexA(C.bone, 0.2);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + index * 62 + 0.5, y + (1 - reveal) * 16 + 0.5, 49, 49);
+    ctx.restore();
+  });
+
+  const alpha = easeOutCubic(seg(localT, 0.14, 0.58));
+  tracked(ctx, "TYPE / GRID / COLOUR", x, y + 92, {
+    size: 10,
+    tracking: 2,
+    color: hexA(C.bone, 0.42),
+    alpha,
+  });
+  plain(ctx, "Aa", x, y + 210, {
+    size: 104,
+    family: "Anton",
+    color: hexA(C.bone, 0.16),
+    alpha,
+  });
+}
+
 function drawStream(ctx, index, localT, t, images) {
   const stream = STREAMS[index];
   const layout = LAYOUTS[stream.layout];
@@ -842,6 +898,7 @@ function drawStream(ctx, index, localT, t, images) {
   if (stream.detail === "timeline") drawTimeline(ctx, localT);
   if (stream.detail === "waveform") drawWaveform(ctx, localT);
   if (stream.detail === "chips") drawChips(ctx);
+  if (stream.detail === "swatches") drawSwatches(ctx, localT);
 
   const align = layout.align;
   const x = layout.x + drift;
@@ -851,7 +908,7 @@ function drawStream(ctx, index, localT, t, images) {
   const lineY = titleY + lineHeight * (stream.title.length - 1) + 68;
   const capsY = lineY + 106;
 
-  tracked(ctx, `STREAM ${stream.n} / 06`, x, titleY - titleSize * 1.02 - 18, {
+  tracked(ctx, `STREAM ${stream.n} / ${STREAM_COUNT_PAD}`, x, titleY - titleSize * 1.02 - 18, {
     size: 13,
     tracking: 4,
     color: C.crimson,
@@ -916,7 +973,7 @@ function drawStream(ctx, index, localT, t, images) {
     );
   }
 
-  metaBar(ctx, t, `STREAM ${stream.n} / 06`, timecode(t), alpha);
+  metaBar(ctx, t, `STREAM ${stream.n} / ${STREAM_COUNT_PAD}`, timecode(t), alpha);
   progressRail(ctx, index, localT);
   corners(ctx, 0.2);
 
@@ -986,7 +1043,7 @@ function drawConvergence(ctx, localT, images) {
     ctx.restore();
   }
 
-  tracked(ctx, "SIX STREAMS", W / 2, 154, {
+  tracked(ctx, `${STREAM_COUNT_WORD} STREAMS`, W / 2, 154, {
     size: 24,
     tracking: 8,
     color: hexA(C.bone, 0.72),
@@ -1148,7 +1205,7 @@ function drawLogo(ctx, localT, images) {
     color: hexA(C.bone, 0.46),
     alpha: endAlpha,
   });
-  tracked(ctx, "REEL 00 / 06 STREAMS", W - GUT, H - 70, {
+  tracked(ctx, `REEL 00 / ${STREAM_COUNT_PAD} STREAMS`, W - GUT, H - 70, {
     size: 12,
     tracking: 3,
     color: hexA(C.bone, 0.46),

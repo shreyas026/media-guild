@@ -423,7 +423,7 @@ export function Intro() {
             data-intro-hud
             className="label hidden text-smoke-dim opacity-0 sm:block"
           >
-            Six streams / one guild
+            Seven streams / one guild
           </p>
           <button
             type="button"

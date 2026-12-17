@@ -67,7 +67,7 @@ function parseMember(formData: FormData, back: string, requirePassword: boolean)
   }
 
   if (requirePassword || password) {
-    if (password.length < 8) fail(back, "Password must be at least 8 characters.");
+    if (password.length < 5) fail(back, "Password must be at least 5 characters.");
   }
 
   return {

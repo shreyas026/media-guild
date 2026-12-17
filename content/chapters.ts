@@ -25,7 +25,7 @@ export const chapters: Chapter[] = [
     id: "work",
     number: "03",
     title: "The Work",
-    kicker: "Six ways to tell a story",
+    kicker: "Seven ways to tell a story",
     timecode: "00:14:38",
   },
   {
@@ -39,7 +39,7 @@ export const chapters: Chapter[] = [
     id: "people",
     number: "05",
     title: "The People",
-    kicker: "Six domains, one room",
+    kicker: "Seven domains, one room",
     timecode: "00:46:12",
   },
   {

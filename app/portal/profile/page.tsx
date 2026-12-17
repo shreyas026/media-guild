@@ -57,7 +57,7 @@ async function ProfileInner({ searchParams }: { searchParams: Search }) {
         <Card>
           <h2 className="font-display text-2xl tracking-wide text-bone">Change password</h2>
           <p className="mt-1 text-sm leading-relaxed text-smoke">
-            Use at least 8 characters. Changing your password signs out every other session.
+            Use at least 5 characters. Changing your password signs out every other session.
           </p>
           <form action={changePasswordAction} className="mt-4 space-y-4">
             <Field label="Current password" htmlFor="currentPassword">
@@ -70,13 +70,13 @@ async function ProfileInner({ searchParams }: { searchParams: Search }) {
                 className={inputClass}
               />
             </Field>
-            <Field label="New password" htmlFor="newPassword" hint="Minimum 8 characters.">
+            <Field label="New password" htmlFor="newPassword" hint="Minimum 5 characters.">
               <input
                 id="newPassword"
                 name="newPassword"
                 type="password"
                 autoComplete="new-password"
-                minLength={8}
+                minLength={5}
                 required
                 className={inputClass}
               />
@@ -87,7 +87,7 @@ async function ProfileInner({ searchParams }: { searchParams: Search }) {
                 name="confirmPassword"
                 type="password"
                 autoComplete="new-password"
-                minLength={8}
+                minLength={5}
                 required
                 className={inputClass}
               />

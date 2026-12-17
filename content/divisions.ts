@@ -4,14 +4,14 @@ export type Division = {
   title: string;
   line: string;
   description: string;
-  icon: "camera" | "video" | "scissors" | "mic" | "clapper" | "sparkles";
+  icon: "camera" | "video" | "scissors" | "mic" | "clapper" | "sparkles" | "palette";
   image: string;
   alt: string;
   capabilities: string[];
 };
 
 /**
- * The six official Media Guild domains.
+ * The seven official Media Guild domains.
  * These match the domains managed in the Guild Portal.
  */
 export const divisions: Division[] = [
@@ -83,8 +83,20 @@ export const divisions: Division[] = [
     description:
       "VFX, motion graphics, titles and visual design. We build the images a camera alone cannot capture.",
     icon: "sparkles",
+    image: "/media/work/crowd.jpg",
+    alt: "A crowd under falling confetti and stage lights.",
+    capabilities: ["VFX", "Motion graphics", "Titles", "Visual design"],
+  },
+  {
+    index: "07",
+    slug: "graphic-design",
+    title: "Graphic Design",
+    line: "Ideas, given a form you can see.",
+    description:
+      "Posters, branding, social graphics and visual identity. We shape the look of the Guild across print, screen and stage.",
+    icon: "palette",
     image: "/media/work/projector.jpg",
     alt: "A vintage film projector casting a beam through smoke.",
-    capabilities: ["VFX", "Motion graphics", "Titles", "Visual design"],
+    capabilities: ["Posters", "Branding", "Social graphics", "Typography"],
   },
 ];

@@ -18,7 +18,7 @@ export async function changePasswordAction(formData: FormData) {
     redirect(`${back}?error=${encodeURIComponent(message)}`);
 
   if (!current || !next || !confirm) fail("Fill in all three password fields.");
-  if (next.length < 8) fail("New password must be at least 8 characters.");
+  if (next.length < 5) fail("New password must be at least 5 characters.");
   if (next !== confirm) fail("New password and confirmation do not match.");
 
   const [row] = await db

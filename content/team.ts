@@ -67,6 +67,15 @@ export const seats: Seat[] = [
     persona:
       "The one who makes the impossible look effortless.",
   },
+  {
+    index: "07",
+    role: "Graphic Design",
+    department: "Design & Identity",
+    description:
+      "Gives the Guild its visual voice. Posters, branding, social graphics and typography that make every piece feel like it belongs to one collective.",
+    persona:
+      "The one who makes an idea visible before the first frame is shot.",
+  },
 ];
 
 export const rosterNote =

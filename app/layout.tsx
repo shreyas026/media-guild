@@ -59,6 +59,7 @@ export const metadata: Metadata = {
     "direction",
     "VFX",
     "motion graphics",
+    "graphic design",
   ],
   authors: [{ name: site.name }],
   creator: site.name,

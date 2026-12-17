@@ -10,7 +10,7 @@ A cinematic, eight-chapter single-page experience plus a dedicated festival rout
 
 - **The Guild** — who the collective is
 - **The Creed** — the standing order: follow your passion
-- **The Work** — the six official Guild domains in a horizontal gallery
+- **The Work** — the seven official Guild domains in a horizontal gallery
 - **Nizhalpadavi** — the national-level short film festival
 - **The People** — the room, organised by craft rather than unverified names
 - **The Mark** — the supplied OG crest transforming into the bone/crimson Gen Z cut
@@ -36,7 +36,7 @@ Roles: `MEMBER`, `BEARER` (domain office bearer), `FACULTY` (Faculty In-charge /
 ### Data and local setup
 
 - **Database:** Neon Postgres via Drizzle ORM (`db/schema.ts`, SQL migration in `drizzle/`). Set `DATABASE_URL` in `.env.local` (pulled from Vercel with `npx vercel env pull .env.local`).
-- **Demo seed:** `npm run seed` fills the six Guild domains (Photography, Videography, Video Editing, Hosting, Direction, VFX & Motion Graphics) with clearly fake `@mg.test` accounts and six demo OD requests covering every workflow state. It is idempotent; `npm run seed -- --force` wipes portal tables and reseeds. Requires `SEED_DEMO_PASSWORD` (min 8 characters) in `.env.local`. Production starts empty unless seeded.
+- **Demo seed:** `npm run seed` fills the seven Guild domains (Photography, Videography, Video Editing, Hosting, Direction, VFX & Motion Graphics, Graphic Design) with clearly fake `@mg.test` accounts and six demo OD requests covering every workflow state. It is idempotent; `npm run seed -- --force` wipes portal tables and reseeds. Requires `SEED_DEMO_PASSWORD` (min 5 characters) in `.env.local`. Production starts empty unless seeded.
 - **Auth today:** email + password (scrypt hashes, HTTP-only session cookies). Google OAuth (`@srishakthi.ac.in` for students, `@siet.ac.in` for staff), email delivery, signed-scan upload, self-service roster import and a public QR verification page are planned follow-ups.
 
 Portal routes: `/login`, `/portal`, `/portal/requests`, `/portal/requests/new`, `/portal/requests/[id]`, `/portal/requests/[id]/edit`, `/portal/approvals`, `/portal/coordinator`, `/portal/records`, `/portal/records/export`, `/portal/notifications`, `/portal/profile`, `/portal/admin/members`, `/portal/admin/members/[id]`, `/portal/admin/domains`, `/print/od/[id]`.

@@ -39,4 +39,9 @@ export const portalDomains: PortalDomain[] = [
     name: "VFX & Motion Graphics",
     description: "VFX, motion graphics, titles and visual design for Guild releases.",
   },
+  {
+    slug: "graphic-design",
+    name: "Graphic Design",
+    description: "Posters, branding, social graphics and visual identity for the Guild.",
+  },
 ];

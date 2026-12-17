@@ -4,6 +4,7 @@ import {
   Camera,
   Clapperboard,
   Mic,
+  Palette,
   Scissors,
   Sparkles,
   Video,
@@ -21,6 +22,7 @@ const icons = {
   mic: Mic,
   clapper: Clapperboard,
   sparkles: Sparkles,
+  palette: Palette,
 };
 
 export function WorkGallery() {
@@ -76,7 +78,7 @@ export function WorkGallery() {
       <div className="flex h-full flex-col justify-center">
         <div className="shell-wide flex items-center justify-between gap-6 pb-6 pt-4">
           <p className="label text-smoke-dim">
-            Six domains / one collective
+            Seven domains / one collective
           </p>
           <p className="label hidden items-center gap-3 text-bone lg:flex">
             Scroll to pan
@@ -156,7 +158,7 @@ export function WorkGallery() {
               className="h-full w-full origin-left scale-x-0 bg-crimson"
             />
           </div>
-          <span className="label text-smoke-dim">06</span>
+          <span className="label text-smoke-dim">07</span>
         </div>
       </div>
     </div>

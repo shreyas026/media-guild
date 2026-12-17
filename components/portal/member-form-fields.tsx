@@ -126,8 +126,8 @@ export function MemberFormFields({
         htmlFor="password"
         hint={
           requirePassword
-            ? "Minimum 8 characters. Share it with the member securely."
-            : "Leave blank to keep the current password. Minimum 8 characters if set."
+            ? "Minimum 5 characters. Share it with the member securely."
+            : "Leave blank to keep the current password. Minimum 5 characters if set."
         }
       >
         <input
@@ -135,7 +135,7 @@ export function MemberFormFields({
           name="password"
           type="password"
           autoComplete="new-password"
-          minLength={requirePassword ? 8 : undefined}
+          minLength={requirePassword ? 5 : undefined}
           required={requirePassword}
           className={inputClass}
         />

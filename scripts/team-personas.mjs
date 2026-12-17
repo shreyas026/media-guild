@@ -9,6 +9,7 @@ const personas = {
   "Video Editing": "The one who finds the film hiding inside the footage.",
   Hosting: "The one who makes the room lean in.",
   "VFX & Motion Graphics": "The one who makes the impossible look effortless.",
+  "Graphic Design": "The one who makes an idea visible before the first frame is shot.",
 };
 for (const [role, persona] of Object.entries(personas)) {
   const marker = `    role: "${role}",`;

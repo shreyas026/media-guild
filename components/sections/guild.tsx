@@ -7,7 +7,7 @@ import { Marquee } from "@/components/ui/marquee";
 
 const facts = [
   { value: "2018", label: "Channel live" },
-  { value: "06", label: "Official domains" },
+  { value: "07", label: "Official domains" },
   { value: "01", label: "National festival" },
 ];
 
@@ -18,6 +18,7 @@ const disciplines = [
   "Hosting",
   "Direction",
   "VFX & Motion Graphics",
+  "Graphic Design",
 ];
 
 export function Guild() {
@@ -69,9 +70,9 @@ export function Guild() {
                 <p>
                   Media Guild is the student media collective of Sri Shakthi
                   Institute of Engineering and Technology, Coimbatore. Across
-                  six official domains, we shoot the stills and footage, cut the
-                  films, host the evenings, direct the stories and build the
-                  frames between.
+                  seven official domains, we shoot the stills and footage, cut
+                  the films, host the evenings, direct the stories, design the
+                  posters and build the frames between.
                 </p>
                 <p>
                   We also host{" "}

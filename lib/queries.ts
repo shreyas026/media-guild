@@ -391,8 +391,8 @@ export async function listDomainsWithCounts() {
   const rows = await db
     .select({
       domain: domains,
-      memberCount: sql<number>`(select count(*)::int from ${users} where ${users.domainId} = ${domains.id} and ${users.role} = 'MEMBER' and ${users.isActive} = true)`,
-      bearerNames: sql<string | null>`(select string_agg(${users.name}, ', ' order by ${users.name}) from ${users} where ${users.domainId} = ${domains.id} and ${users.role} = 'BEARER' and ${users.isActive} = true)`,
+      memberCount: sql<number>`(select count(*)::int from "users" as u where u."domain_id" = "domains"."id" and u."role" = 'MEMBER' and u."is_active" = true)`,
+      bearerNames: sql<string | null>`(select string_agg(u."name", ', ' order by u."name") from "users" as u where u."domain_id" = "domains"."id" and u."role" = 'BEARER' and u."is_active" = true)`,
     })
     .from(domains)
     .orderBy(domains.name);

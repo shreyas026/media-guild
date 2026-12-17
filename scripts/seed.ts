@@ -37,8 +37,8 @@ const force = process.argv.includes("--force");
 
 async function main() {
   const password = process.env.SEED_DEMO_PASSWORD;
-  if (!password || password.length < 8) {
-    throw new Error("Set SEED_DEMO_PASSWORD (min 8 chars) in .env.local before seeding.");
+  if (!password || password.length < 5) {
+    throw new Error("Set SEED_DEMO_PASSWORD (min 5 chars) in .env.local before seeding.");
   }
 
   const { db, sqlClient } = await import("../db/index");
@@ -130,6 +130,7 @@ async function main() {
       hosting: { email: "bearer.hosting@mg.test", name: "Demo Hosting Bearer" },
       direction: { email: "bearer.direction@mg.test", name: "Demo Direction Bearer" },
       "vfx-motion-graphics": { email: "bearer.vfx@mg.test", name: "Demo VFX Bearer" },
+      "graphic-design": { email: "bearer.design@mg.test", name: "Demo Design Bearer" },
     };
     const bearerBySlug: Record<string, typeof admin> = {};
     for (const [slug, spec] of Object.entries(bearerSpec)) {
@@ -166,6 +167,7 @@ async function main() {
       hosting: { key: "HOSTING", label: "Hosting", dept: "MECH", cls: "MECH-A", year: "IV" },
       direction: { key: "DIRECTION", label: "Direction", dept: "CSE", cls: "CSE-A", year: "III" },
       "vfx-motion-graphics": { key: "VFX", label: "VFX", dept: "EEE", cls: "EEE-A", year: "III" },
+      "graphic-design": { key: "DESIGN", label: "Design", dept: "CSE", cls: "CSE-B", year: "II" },
     };
     const membersBySlug: Record<string, SeedMember[]> = {};
     let rollCounter = 1;
@@ -891,6 +893,7 @@ async function main() {
       ["Hosting bearer", "bearer.hosting@mg.test"],
       ["Direction bearer", "bearer.direction@mg.test"],
       ["VFX & Motion Graphics bearer", "bearer.vfx@mg.test"],
+      ["Graphic Design bearer", "bearer.design@mg.test"],
       ["Member (Direction) — has own requests", "member.direction1@mg.test"],
       ["Member (Photo)", "member.photo1@mg.test"],
     ];
