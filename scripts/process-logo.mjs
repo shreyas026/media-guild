@@ -8,9 +8,10 @@ const SRC = path.join(ROOT, "public/brand/original/media-guild-logo.png");
 const OUT = path.join(ROOT, "public/brand");
 const FAVICON = path.join(ROOT, "app/favicon.ico");
 
-const CRIMSON = [234, 0, 73];
-const CRIMSON_HI = [255, 99, 140];
-const CRIMSON_LO = [150, 0, 45];
+const CRIMSON = [204, 52, 51];
+const CRIMSON_HI = [232, 130, 128];
+const CRIMSON_LO = [143, 36, 36];
+const SOURCE_RED_LUMA = 0.2126 * 204 + 0.7152 * 51 + 0.0722 * 51;
 const BONE = [244, 239, 231];
 const BONE_HI = [255, 255, 255];
 const BONE_LO = [166, 164, 158];
@@ -91,7 +92,7 @@ for (let i = 0; i < width * height; i++) {
   let color;
 
   if (isRed) {
-    const factor = luma / 85;
+    const factor = luma / SOURCE_RED_LUMA;
     color =
       factor <= 1
         ? mix(CRIMSON_LO, CRIMSON, clamp((factor - 0.55) / 0.45, 0, 1))

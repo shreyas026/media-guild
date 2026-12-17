@@ -44,7 +44,7 @@ async function LoginInner({ searchParams }: { searchParams: LoginSearchParams })
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           background:
-            "radial-gradient(60% 50% at 15% 10%, rgba(234,0,73,0.22), transparent 70%), radial-gradient(50% 45% at 90% 90%, rgba(22,39,69,0.75), transparent 70%)",
+            "radial-gradient(60% 50% at 15% 10%, rgba(204,52,51,0.22), transparent 70%), radial-gradient(50% 45% at 90% 90%, rgba(22,39,69,0.75), transparent 70%)",
         }}
       />
       <div className="relative z-10 w-full max-w-md">

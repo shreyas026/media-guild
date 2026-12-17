@@ -36,7 +36,7 @@ const C = {
   ink: "#05070d",
   inkDeep: "#020308",
   navy: "#162745",
-  crimson: "#ea0049",
+  crimson: "#cc3433",
   bone: "#f4efe7",
   smoke: "#a8afbe",
 };
@@ -868,7 +868,7 @@ function drawStream(ctx, index, localT, t, images) {
     H * 0.3,
     W * 0.46,
   );
-  bloom.addColorStop(0, "rgba(234,0,73,0.13)");
+  bloom.addColorStop(0, "rgba(204,52,51,0.13)");
   bloom.addColorStop(0.6, "rgba(22,39,69,0.08)");
   bloom.addColorStop(1, "rgba(5,7,13,0)");
   ctx.fillStyle = bloom;
@@ -1031,9 +1031,9 @@ function drawConvergence(ctx, localT, images) {
   const collapseAlpha = seg(p, 0.6, 0.78) * (1 - seg(p, 0.9, 1));
   if (collapseAlpha > 0) {
     const glow = ctx.createLinearGradient(W / 2 - 60, 0, W / 2 + 60, 0);
-    glow.addColorStop(0, "rgba(234,0,73,0)");
-    glow.addColorStop(0.5, "rgba(234,0,73,0.48)");
-    glow.addColorStop(1, "rgba(234,0,73,0)");
+    glow.addColorStop(0, "rgba(204,52,51,0)");
+    glow.addColorStop(0.5, "rgba(204,52,51,0.48)");
+    glow.addColorStop(1, "rgba(204,52,51,0)");
     ctx.save();
     ctx.globalAlpha = collapseAlpha;
     ctx.fillStyle = glow;
@@ -1114,8 +1114,8 @@ function drawLogo(ctx, localT, images) {
 
   // Crimson bloom behind the artwork.
   const bloom = ctx.createRadialGradient(cx, cy, 24, cx, cy, 640);
-  bloom.addColorStop(0, `rgba(234,0,73,${0.16 + Math.sin(p * 1.6) * 0.015})`);
-  bloom.addColorStop(0.34, "rgba(234,0,73,0.07)");
+  bloom.addColorStop(0, `rgba(204,52,51,${0.16 + Math.sin(p * 1.6) * 0.015})`);
+  bloom.addColorStop(0.34, "rgba(204,52,51,0.07)");
   bloom.addColorStop(0.7, "rgba(22,39,69,0.05)");
   bloom.addColorStop(1, "rgba(5,7,13,0)");
   ctx.fillStyle = bloom;

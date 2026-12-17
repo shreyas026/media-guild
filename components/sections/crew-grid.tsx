@@ -80,7 +80,7 @@ function CrewCard({
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(20rem 20rem at var(--mx, 50%) var(--my, 50%), rgba(234,0,73,0.16), transparent 68%)",
+              "radial-gradient(20rem 20rem at var(--mx, 50%) var(--my, 50%), rgba(204,52,51,0.16), transparent 68%)",
           }}
         />
 

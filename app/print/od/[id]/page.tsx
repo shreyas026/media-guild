@@ -82,7 +82,7 @@ async function PrintInner({ params }: { params: Params }) {
               Principal signed · recorded
             </span>
           ) : req.signatureState === "REQUIRED" ? (
-            <span className="rounded-full border border-crimson/40 bg-crimson/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#ff6b95]">
+            <span className="rounded-full border border-crimson/40 bg-crimson/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#e28d8d]">
               Principal signature required
             </span>
           ) : null}

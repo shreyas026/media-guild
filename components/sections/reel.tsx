@@ -308,7 +308,7 @@ export function Reel() {
       <div className="relative mx-auto w-full max-w-[120rem]">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(234,0,73,0.09),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(204,52,51,0.09),transparent_70%)]"
         />
 
         <div
@@ -431,7 +431,7 @@ export function Reel() {
                 </div>
                 <span
                   aria-hidden
-                  className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bone shadow-[0_0_12px_rgba(234,0,73,0.65)]"
+                  className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bone shadow-[0_0_12px_rgba(204,52,51,0.65)]"
                   style={{ left: `${progress * 100}%` }}
                 />
                 <input

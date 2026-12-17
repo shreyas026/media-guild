@@ -248,7 +248,7 @@ export function Intro() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(58% 54% at 50% 47%, rgba(234,0,73,0.14), transparent 70%), radial-gradient(120% 85% at 50% 48%, rgba(22,39,69,0.32), transparent 76%)",
+            "radial-gradient(58% 54% at 50% 47%, rgba(204,52,51,0.14), transparent 70%), radial-gradient(120% 85% at 50% 48%, rgba(22,39,69,0.32), transparent 76%)",
         }}
       />
       <div
@@ -335,7 +335,7 @@ export function Intro() {
                 cy="200"
                 r="153"
                 fill="none"
-                stroke="#ea0049"
+                stroke="#cc3433"
                 strokeOpacity="0.5"
                 strokeDasharray="2 11"
               />

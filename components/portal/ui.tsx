@@ -16,7 +16,7 @@ export const btnSecondary =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-bone/20 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-bone transition hover:border-bone/40 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-60";
 
 export const btnDanger =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-200 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-crimson/30 bg-crimson/10 px-4 py-2.5 text-sm font-medium text-[#e28d8d] transition hover:bg-crimson/20 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const btnSmall =
   "inline-flex items-center justify-center gap-1.5 rounded-md border border-bone/20 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-bone transition hover:border-bone/40 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-60";
@@ -42,11 +42,11 @@ export function Card({
 
 const badgeTones: Record<string, string> = {
   neutral: "border-bone/20 bg-white/[0.05] text-bone-dim",
-  crimson: "border-crimson/40 bg-crimson/15 text-[#ff6b95]",
+  crimson: "border-crimson/40 bg-crimson/15 text-[#e28d8d]",
   green: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
   amber: "border-amber-400/30 bg-amber-400/10 text-amber-200",
   blue: "border-sky-400/30 bg-sky-400/10 text-sky-200",
-  red: "border-red-400/30 bg-red-400/10 text-red-200",
+  red: "border-crimson/30 bg-crimson/10 text-[#e28d8d]",
 };
 
 export function Badge({
@@ -105,7 +105,7 @@ export function Alert({
   const tones = {
     info: "border-sky-400/30 bg-sky-400/10 text-sky-100",
     success: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-    error: "border-red-400/35 bg-red-500/10 text-red-100",
+    error: "border-crimson/35 bg-crimson/10 text-[#f0c2c1]",
     warning: "border-amber-400/30 bg-amber-400/10 text-amber-100",
   };
   return (

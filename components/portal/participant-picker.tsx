@@ -93,7 +93,7 @@ export function ParticipantPicker({
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggle(member.id)}
-                        className="size-4 accent-[#ea0049]"
+                        className="size-4 accent-[#cc3433]"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium text-bone">{member.name}</span>

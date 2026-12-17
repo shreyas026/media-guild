@@ -120,7 +120,7 @@ export function Hero() {
           className="absolute inset-0 opacity-60 mix-blend-screen"
           style={{
             background:
-              "radial-gradient(60% 70% at 72% 42%, rgba(234,0,73,0.16), transparent 65%)",
+              "radial-gradient(60% 70% at 72% 42%, rgba(204,52,51,0.16), transparent 65%)",
           }}
         />
       </div>

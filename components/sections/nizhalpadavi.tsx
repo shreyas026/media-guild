@@ -25,7 +25,7 @@ export function Nizhalpadavi() {
           className="object-cover object-center opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/90 to-ink" />
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_20%_35%,rgba(234,0,73,0.12),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_20%_35%,rgba(204,52,51,0.12),transparent_65%)]" />
       </div>
 
       <div className="shell relative">

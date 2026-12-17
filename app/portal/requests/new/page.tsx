@@ -191,7 +191,7 @@ async function NewRequestInner({ searchParams }: { searchParams: Search }) {
             )}
 
             <label className="flex items-start gap-2.5 rounded-lg border border-bone/10 bg-white/[0.02] p-3 text-xs leading-relaxed text-smoke">
-              <input type="checkbox" required className="mt-0.5 size-4 accent-[#ea0049]" />
+              <input type="checkbox" required className="mt-0.5 size-4 accent-[#cc3433]" />
               <span>
                 I confirm these OD dates are for Media Guild work and the details are accurate.
               </span>

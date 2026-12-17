@@ -123,7 +123,7 @@ export function Creed() {
         className="pointer-events-none absolute inset-0 opacity-80"
         style={{
           background:
-            "radial-gradient(30rem 30rem at var(--creed-x, 68%) var(--creed-y, 32%), rgba(234,0,73,0.11), transparent 72%)",
+            "radial-gradient(30rem 30rem at var(--creed-x, 68%) var(--creed-y, 32%), rgba(204,52,51,0.11), transparent 72%)",
         }}
       />
 

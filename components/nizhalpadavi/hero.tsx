@@ -73,7 +73,7 @@ export function NizhalpadaviHero() {
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
-        <div className="absolute inset-0 bg-[radial-gradient(65%_60%_at_70%_20%,rgba(234,0,73,0.14),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(65%_60%_at_70%_20%,rgba(204,52,51,0.14),transparent_65%)]" />
       </div>
 
       <span

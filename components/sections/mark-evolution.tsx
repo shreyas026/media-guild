@@ -64,7 +64,7 @@ export function MarkEvolution() {
           { color: "rgba(244,239,231,0.4)", duration: 0.6 },
           1.75,
         )
-        .to(genLabel.current, { color: "#ea0049", duration: 0.6 }, 1.75);
+        .to(genLabel.current, { color: "#cc3433", duration: 0.6 }, 1.75);
 
       timeline.current = tl;
 
@@ -109,7 +109,7 @@ export function MarkEvolution() {
           ref={stage}
           role="img"
           aria-label="The full-colour Media Guild logo on paper transitions into the crimson and bone dark-screen cut."
-          className="group relative aspect-square w-full touch-pan-y select-none overflow-hidden border border-bone/15 bg-ink shadow-[0_40px_120px_-60px_rgba(234,0,73,0.5)] sm:aspect-[4/3] xl:aspect-[5/4]"
+          className="group relative aspect-square w-full touch-pan-y select-none overflow-hidden border border-bone/15 bg-ink shadow-[0_40px_120px_-60px_rgba(204,52,51,0.5)] sm:aspect-[4/3] xl:aspect-[5/4]"
           style={{ "--reveal": "0%" } as CSSProperties}
         >
           {/* Colour source: the supplied artwork on a paper lightbox. */}
@@ -144,7 +144,7 @@ export function MarkEvolution() {
           >
             <div
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(58%_62%_at_72%_30%,rgba(234,0,73,0.24),transparent_68%)]"
+              className="absolute inset-0 bg-[radial-gradient(58%_62%_at_72%_30%,rgba(204,52,51,0.24),transparent_68%)]"
             />
             <div
               aria-hidden
@@ -162,7 +162,7 @@ export function MarkEvolution() {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="object-contain drop-shadow-[0_0_38px_rgba(234,0,73,0.2)]"
+                  className="object-contain drop-shadow-[0_0_38px_rgba(204,52,51,0.2)]"
                 />
               </div>
             </div>
@@ -173,7 +173,7 @@ export function MarkEvolution() {
           <div
             ref={scan}
             aria-hidden
-            className="pointer-events-none absolute inset-y-[-8%] z-10 w-[26%] -translate-x-1/2 rotate-[10deg] bg-[linear-gradient(90deg,transparent,rgba(244,239,231,0.16),rgba(234,0,73,0.3),rgba(244,239,231,0.12),transparent)] opacity-0 blur-2xl mix-blend-screen"
+            className="pointer-events-none absolute inset-y-[-8%] z-10 w-[26%] -translate-x-1/2 rotate-[10deg] bg-[linear-gradient(90deg,transparent,rgba(244,239,231,0.16),rgba(204,52,51,0.3),rgba(244,239,231,0.12),transparent)] opacity-0 blur-2xl mix-blend-screen"
             style={{ left: "calc(var(--reveal) - 7%)" }}
           />
 

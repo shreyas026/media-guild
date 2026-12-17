@@ -76,7 +76,7 @@ export function Cursor() {
       gsap.to(ringEl, {
         scale: nextLabel ? 2.35 : 1.65,
         borderColor: nextLabel
-          ? "#EA0049"
+          ? "#CC3433"
           : invert
             ? "rgba(5,7,13,0.9)"
             : "rgba(244,239,231,0.9)",
@@ -134,7 +134,7 @@ export function Cursor() {
         style={{
           opacity: inverted ? 0.16 : 0.3,
           background:
-            "radial-gradient(circle, rgba(234,0,73,0.22) 0%, rgba(234,0,73,0.05) 45%, transparent 70%)",
+            "radial-gradient(circle, rgba(204,52,51,0.22) 0%, rgba(204,52,51,0.05) 45%, transparent 70%)",
           left: "var(--cursor-x)",
           top: "var(--cursor-y)",
         }}

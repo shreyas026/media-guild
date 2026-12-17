@@ -283,7 +283,7 @@ async function RequestDetailInner({
                 <li key={entry.id} className="flex gap-3">
                   <span
                     aria-hidden
-                    className="mt-1.5 size-2 shrink-0 rounded-full bg-crimson shadow-[0_0_0_4px_rgba(234,0,73,0.15)]"
+                    className="mt-1.5 size-2 shrink-0 rounded-full bg-crimson shadow-[0_0_0_4px_rgba(204,52,51,0.15)]"
                   />
                   <div className="min-w-0 flex-1 border-b border-bone/10 pb-4 last:border-b-0 last:pb-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -349,7 +349,7 @@ async function RequestDetailInner({
                       name="flagPrincipal"
                       value="1"
                       defaultChecked={req.signatureState === "REQUIRED"}
-                      className="mt-0.5 size-4 accent-[#ea0049]"
+                      className="mt-0.5 size-4 accent-[#cc3433]"
                     />
                     <span>Principal&apos;s signature will be required on the printed sheet.</span>
                   </label>
@@ -403,7 +403,7 @@ async function RequestDetailInner({
                     name="flagPrincipal"
                     value="1"
                     defaultChecked={req.signatureState === "REQUIRED"}
-                    className="mt-0.5 size-4 accent-[#ea0049]"
+                    className="mt-0.5 size-4 accent-[#cc3433]"
                   />
                   <span>
                     Principal&apos;s signature is required on the printed sheet (tick for essential
