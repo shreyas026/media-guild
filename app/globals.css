@@ -329,6 +329,58 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* ---------- Domain roster dialog ---------- */
+
+html:has(.roster-dialog[open]) {
+  overflow: hidden;
+}
+
+.roster-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-bone);
+  overflow: hidden;
+}
+
+.roster-dialog::backdrop {
+  background: transparent;
+}
+
+@keyframes roster-row-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.roster-row {
+  animation: roster-row-in 480ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--row-i, 0) * 9ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-row {
+    animation: none !important;
+  }
+}
+
+.roster-search-input:focus-visible {
+  outline: none;
+}
+
 /* ---------- Official OD print sheet ---------- */
 @page {
   size: A4;

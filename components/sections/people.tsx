@@ -39,7 +39,7 @@ export function People() {
               room keeps its memory.
             </p>
             <p className="label mt-6 text-smoke-dim">
-              The current roster is published only with consent.
+              2026 roster · 241 people across seven domains
             </p>
           </Reveal>
         </div>

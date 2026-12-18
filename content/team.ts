@@ -1,5 +1,6 @@
 export type Seat = {
   index: string;
+  slug: string;
   role: string;
   department: string;
   description: string;
@@ -15,6 +16,7 @@ export type Seat = {
 export const seats: Seat[] = [
   {
     index: "01",
+    slug: "direction",
     role: "Direction",
     department: "Story & Production",
     description:
@@ -24,6 +26,7 @@ export const seats: Seat[] = [
   },
   {
     index: "02",
+    slug: "videography",
     role: "Videography",
     department: "Camera & Light",
     description:
@@ -33,6 +36,7 @@ export const seats: Seat[] = [
   },
   {
     index: "03",
+    slug: "photography",
     role: "Photography",
     department: "Stills & Archive",
     description:
@@ -42,6 +46,7 @@ export const seats: Seat[] = [
   },
   {
     index: "04",
+    slug: "video-editing",
     role: "Video Editing",
     department: "Post-Production",
     description:
@@ -51,6 +56,7 @@ export const seats: Seat[] = [
   },
   {
     index: "05",
+    slug: "hosting",
     role: "Hosting",
     department: "Stage & Voice",
     description:
@@ -60,6 +66,7 @@ export const seats: Seat[] = [
   },
   {
     index: "06",
+    slug: "vfx-motion-graphics",
     role: "VFX & Motion Graphics",
     department: "Art & Motion",
     description:
@@ -69,6 +76,7 @@ export const seats: Seat[] = [
   },
   {
     index: "07",
+    slug: "graphic-design",
     role: "Graphic Design",
     department: "Design & Identity",
     description:
@@ -79,4 +87,4 @@ export const seats: Seat[] = [
 ];
 
 export const rosterNote =
-  "The Guild is a student collective. Names and portraits are published only with consent. Until the current roster is signed off, this page stays organised by the work itself.";
+  "The 2026 roster is published as submitted on the Media Guild data sheet. Spotted an error or a spelling to fix? DM @media.guild_ on Instagram and we will correct it.";

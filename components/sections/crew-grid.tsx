@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getRoster } from "@/content/roster";
 import { seats, rosterNote } from "@/content/team";
 import { site } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import { useIsTouch, usePrefersReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/cn";
 import { Magnetic } from "@/components/ui/magnetic";
+import { DomainRosterDialog } from "./domain-roster-dialog";
 
 const spans = [
   "md:col-span-2 xl:col-span-2",
@@ -22,9 +24,13 @@ const spans = [
 function CrewCard({
   seat,
   index,
+  memberCount,
+  onOpen,
 }: {
   seat: (typeof seats)[number];
   index: number;
+  memberCount: number;
+  onOpen: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -127,21 +133,47 @@ function CrewCard({
           </p>
         </div>
 
-        <div className="relative mt-5 flex items-center justify-between border-t border-bone/10 pt-3">
-          <span className="label text-smoke-dim">The Guild</span>
-          <span className="h-px w-8 bg-crimson/60 transition-all duration-500 group-hover:w-14" />
-        </div>
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          aria-label={`View more — ${seat.role} roster, ${memberCount} members`}
+          className="group/cta relative mt-5 flex w-full items-center justify-between gap-4 border-t border-bone/10 pt-3 text-left outline-none transition-colors duration-300 hover:border-crimson/50 focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-4 focus-visible:ring-offset-ink-deep"
+        >
+          <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="label text-bone transition-colors duration-300 group-hover/cta:text-crimson">
+              View more
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-smoke-dim">
+              {memberCount} members
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-bone/20 text-bone transition-colors duration-500 group-hover/cta:border-crimson group-hover/cta:bg-crimson group-hover/cta:text-bone"
+          >
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/cta:translate-x-0.5" />
+          </span>
+        </button>
       </article>
     </div>
   );
 }
 
 export function CrewGrid() {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
   return (
     <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
         {seats.map((seat, index) => (
-          <CrewCard key={seat.index} seat={seat} index={index} />
+          <CrewCard
+            key={seat.index}
+            seat={seat}
+            index={index}
+            memberCount={getRoster(seat.slug).length}
+            onOpen={() => setActiveSlug(seat.slug)}
+          />
         ))}
 
         <div className="md:col-span-2 xl:col-span-1">
@@ -194,6 +226,11 @@ export function CrewGrid() {
           Same room / next batch
         </p>
       </div>
+
+      <DomainRosterDialog
+        slug={activeSlug}
+        onClose={() => setActiveSlug(null)}
+      />
     </>
   );
 }
