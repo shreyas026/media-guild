@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogOut } from "lucide-react";
@@ -8,6 +7,7 @@ import { ROLE_LABEL, STATUS_SHORT } from "@/lib/od";
 import { getUnreadCount, listVisibleRequests } from "@/lib/queries";
 import { PortalAmbient } from "./ambient";
 import { CommandPalette, type PaletteItem } from "./command-palette";
+import { PortalLogoMark } from "./portal-logo";
 import { PortalTopbar } from "./portal-topbar";
 import { PortalNav, type PortalNavItem } from "./portal-nav";
 
@@ -169,16 +169,7 @@ export async function PortalChrome({
         <aside className="portal-sidebar fixed inset-y-0 left-0 z-40 hidden w-[17.5rem] flex-col border-r border-bone/10 lg:flex">
           <div className="px-5 pb-4 pt-5">
             <Link href="/portal" className="flex items-center gap-3 rounded-xl">
-              <span className="portal-orb-ring shrink-0">
-                <Image
-                  src="/brand/media-guild-mark-bone.png"
-                  alt="Media Guild"
-                  width={900}
-                  height={755}
-                  sizes="44px"
-                  className="h-10 w-auto"
-                />
-              </span>
+              <PortalLogoMark />
               <span className="min-w-0">
                 <span className="block font-display text-lg leading-none tracking-wide text-bone">
                   Guild <span className="text-crimson">Operations</span>
@@ -281,15 +272,8 @@ export function PortalLoading() {
     <div className="portal-root flex min-h-screen items-center justify-center text-bone">
       <PortalAmbient />
       <div className="relative z-10 text-center">
-        <div className="portal-orb-ring mx-auto">
-          <Image
-            src="/brand/media-guild-mark-bone.png"
-            alt="Media Guild"
-            width={900}
-            height={755}
-            sizes="80px"
-            className="h-12 w-auto opacity-90"
-          />
+        <div className="flex justify-center">
+          <PortalLogoMark size="lg" label />
         </div>
         <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.24em] text-smoke">
           Warming the studio

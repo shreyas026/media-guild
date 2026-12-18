@@ -225,6 +225,170 @@ video {
     color: transparent;
     -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
   }
+
+  /* ---------- People showcase ---------- */
+
+  .people-card {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid color-mix(in srgb, var(--color-bone) 11%, transparent);
+    background:
+      radial-gradient(120% 90% at 50% 18%, #262932, #11131a 72%, #080a10);
+    transition:
+      border-color 500ms ease,
+      box-shadow 600ms var(--ease-out-expo);
+  }
+
+  .people-card::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 3;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-crimson), #ff8a7d);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out-expo);
+  }
+
+  .people-card:hover,
+  .people-card:focus-within {
+    border-color: color-mix(in srgb, var(--color-crimson) 58%, transparent);
+    box-shadow: 0 34px 60px -42px rgba(0, 0, 0, 0.95);
+  }
+
+  .people-card:hover::after,
+  .people-card:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  .people-portrait {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: saturate(0.94) contrast(1.025);
+    transform: scale(1.006);
+    transition:
+      transform 1200ms var(--ease-out-expo),
+      filter 700ms ease;
+    will-change: transform;
+  }
+
+  .people-card:hover .people-portrait,
+  .people-card:focus-within .people-portrait {
+    filter: saturate(1.04) contrast(1.035);
+    transform: scale(1.045);
+  }
+
+  .people-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 7, 13, 0.5) 0%,
+        rgba(5, 7, 13, 0.08) 24%,
+        transparent 40%
+      ),
+      radial-gradient(
+        110% 86% at 50% 30%,
+        transparent 42%,
+        rgba(5, 7, 13, 0.36) 100%
+      ),
+      linear-gradient(
+        0deg,
+        #05070d 0%,
+        rgba(5, 7, 13, 0.88) 16%,
+        rgba(5, 7, 13, 0.28) 44%,
+        transparent 66%
+      );
+    transition: opacity 500ms ease;
+  }
+
+  .people-card:hover .people-shade {
+    opacity: 0.9;
+  }
+
+  .people-index {
+    position: absolute;
+    left: 0.9rem;
+    top: 0.85rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--color-bone) 72%, transparent);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .people-index-rule {
+    display: inline-block;
+    width: 1rem;
+    height: 1px;
+    background: var(--color-crimson);
+  }
+
+  .people-caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 0.95rem 0.95rem 1.05rem;
+  }
+
+  .people-role {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.5;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .people-name {
+    margin-top: 0.3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1.75vw, 1.5rem);
+    line-height: 1.04;
+    color: var(--color-bone);
+    text-wrap: balance;
+  }
+
+  .people-name-lead {
+    margin-top: 0.4rem;
+    font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+    line-height: 0.98;
+  }
+
+  @media (min-width: 768px) {
+    .people-index {
+      left: 1.15rem;
+      top: 1.05rem;
+      font-size: 0.6rem;
+    }
+
+    .people-caption {
+      padding: 1.15rem 1.2rem 1.3rem;
+    }
+
+    .people-role {
+      font-size: 0.6rem;
+    }
+  }
 }
 
 html[data-intro="seen"] .intro-root {
@@ -1365,6 +1529,41 @@ html:has(.roster-dialog[open]) {
     animation-direction: reverse;
   }
 
+  /* Dedicated square frame for the multi-colour brand mark. Keeps orbit rings
+     circular and clear of the adjacent wordmark. */
+  .portal-logo-ring {
+    position: relative;
+    display: inline-flex;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .portal-logo-ring::before,
+  .portal-logo-ring::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .portal-logo-ring::before {
+    inset: -0.25rem;
+    border: 1px solid rgba(244, 239, 231, 0.08);
+    border-top-color: rgba(204, 52, 51, 0.95);
+    border-right-color: rgba(204, 52, 51, 0.4);
+    animation: portal-spin 18s linear infinite;
+  }
+
+  .portal-logo-ring::after {
+    inset: -0.5rem;
+    border: 1px solid rgba(244, 239, 231, 0.06);
+    border-bottom-color: rgba(244, 239, 231, 0.42);
+    border-left-color: rgba(204, 52, 51, 0.3);
+    animation: portal-spin 30s linear infinite reverse;
+  }
+
   .portal-kanban-column {
     border-radius: 1.1rem;
     border: 1px solid color-mix(in srgb, var(--color-bone) 9%, transparent);
@@ -1904,6 +2103,8 @@ html:has(.roster-dialog[open]) {
   .portal-gauge-orbit,
   .portal-orb-ring::before,
   .portal-orb-ring::after,
+  .portal-logo-ring::before,
+  .portal-logo-ring::after,
   .portal-loading-dots span {
     animation: none !important;
   }

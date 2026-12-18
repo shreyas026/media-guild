@@ -51,3 +51,7 @@ next-env.d.ts
 # private research folders — never publish
 /Aayatana_Career_Due_Diligence/
 /MediaCreche_Complete_Research/
+
+# raw portrait source folder — publish only optimized derivatives from
+# public/media/people/ via scripts/build-people-images.mjs
+/images/

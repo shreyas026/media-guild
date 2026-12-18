@@ -1,6 +1,7 @@
 import { ChapterHeader } from "@/components/ui/chapter-header";
 import { Reveal } from "@/components/ui/reveal";
 import { CrewGrid } from "./crew-grid";
+import { PeopleShowcase } from "./people-showcase";
 
 export function People() {
   return (
@@ -44,7 +45,9 @@ export function People() {
           </Reveal>
         </div>
 
-        <div className="mt-14 md:mt-20">
+        <PeopleShowcase />
+
+        <div className="mt-16 md:mt-24">
           <CrewGrid />
         </div>
       </div>
