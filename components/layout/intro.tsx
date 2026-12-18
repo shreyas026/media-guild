@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const STORAGE_KEY = "mg-intro-played";
 const LOCKUP = "/brand/media-guild-lockup-bone.png";
 const STRIPS = 7;
 const SEQUENCE_END = 4.25;
@@ -46,16 +45,7 @@ export function Intro() {
       const el = root.current;
       if (!el) return;
 
-      let seen = false;
-      try {
-        seen = window.sessionStorage.getItem(STORAGE_KEY) === "1";
-      } catch {
-        seen = false;
-      }
-
-      const replay = new URLSearchParams(window.location.search).has("intro");
-
-      if ((seen && !replay) || reduced) {
+      if (reduced) {
         el.style.display = "none";
         document.documentElement.dataset.intro = "seen";
         return;
@@ -65,11 +55,6 @@ export function Intro() {
       document.documentElement.dataset.intro = "playing";
 
       const finish = () => {
-        try {
-          window.sessionStorage.setItem(STORAGE_KEY, "1");
-        } catch {
-          /* storage can be unavailable */
-        }
         document.documentElement.dataset.intro = "seen";
         document.documentElement.style.overflow = "";
       };
@@ -225,11 +210,6 @@ export function Intro() {
       return;
     }
 
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      /* storage can be unavailable */
-    }
     if (root.current) root.current.style.display = "none";
     document.documentElement.dataset.intro = "seen";
     document.documentElement.style.overflow = "";

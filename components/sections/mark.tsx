@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { brand } from "@/content/brand";
 import { ChapterHeader } from "@/components/ui/chapter-header";
 import { Reveal } from "@/components/ui/reveal";
@@ -78,39 +77,6 @@ export function Mark() {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="mt-16 border-t border-bone/15 pt-7 md:mt-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <p className="label text-crimson">Asset shelf</p>
-            <p className="label text-smoke-dim">Official source files</p>
-          </div>
-
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {brand.assets.map((asset) => (
-              <a
-                key={asset.href}
-                href={asset.href}
-                download={asset.download}
-                className="group flex items-start justify-between gap-4 border border-bone/15 p-4 transition-colors duration-300 hover:border-crimson hover:bg-crimson/5"
-                data-cursor-label="Download"
-              >
-                <div>
-                  <p className="text-sm text-bone transition-colors group-hover:text-crimson">
-                    {asset.label}
-                  </p>
-                  <p className="label mt-2 text-smoke-dim">
-                    {asset.meta} / {asset.size}
-                  </p>
-                </div>
-                <Download className="h-4 w-4 shrink-0 text-smoke-dim transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-crimson" />
-              </a>
-            ))}
-          </div>
-
-          <p className="mt-5 max-w-[74ch] text-xs leading-relaxed text-smoke-dim">
-            {brand.note}
-          </p>
         </div>
       </div>
     </section>

@@ -70,7 +70,7 @@ npm run lint
 npm run build
 ```
 
-The title sequence plays once per session. Add `?intro=1` to replay it.
+The title sequence plays on every load or refresh of the home page. It is skipped for visitors who prefer reduced motion.
 
 ## Structure
 

@@ -101,9 +101,9 @@ export const viewport: Viewport = {
 };
 
 // Decide before first paint whether the title sequence should be on screen.
-// This avoids a flash of the overlay on repeat visits and keeps the intro's
-// first frame clean while React hydrates.
-const introBoot = `(function(){var d=document.documentElement;if(location.pathname!=="/"){d.dataset.intro="seen";return}try{var s=sessionStorage.getItem("mg-intro-played")==="1",r=new URLSearchParams(location.search).has("intro"),m=matchMedia("(prefers-reduced-motion: reduce)").matches;d.dataset.intro=m||(s&&!r)?"seen":"playing"}catch(e){d.dataset.intro="playing"}})();`;
+// The sequence plays on every load of the home page unless reduced motion is
+// requested, keeping its first frame clean while React hydrates.
+const introBoot = `(function(){var d=document.documentElement;if(location.pathname!=="/"){d.dataset.intro="seen";return}try{d.dataset.intro=matchMedia("(prefers-reduced-motion: reduce)").matches?"seen":"playing"}catch(e){d.dataset.intro="playing"}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

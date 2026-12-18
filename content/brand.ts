@@ -28,28 +28,4 @@ export const brand = {
     ["Palette", "Red · navy / crimson · bone"],
     ["Files", "Mark / lockup / source"],
   ],
-  note: "The supplied PNG is the source of truth. The site only trims, resizes and maps colours for the dark screen — the clapperboard, initials and wordmark are never redrawn.",
-  assets: [
-    {
-      label: "MG mark",
-      meta: "PNG · transparent",
-      href: "/brand/media-guild-mark-bone.png",
-      download: "media-guild-mark-bone.png",
-      size: "900 × 755",
-    },
-    {
-      label: "Full lockup",
-      meta: "PNG · transparent",
-      href: "/brand/media-guild-lockup-bone.png",
-      download: "media-guild-lockup-bone.png",
-      size: "1200 × 1147",
-    },
-    {
-      label: "Source artwork",
-      meta: "PNG · original",
-      href: "/brand/original/media-guild-logo.png",
-      download: "media-guild-logo.png",
-      size: "1280 × 914",
-    },
-  ],
 } as const;
