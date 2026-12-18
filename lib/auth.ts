@@ -22,6 +22,7 @@ export type SessionUser = {
   yearOfStudy: string;
   domainId: string | null;
   domainName: string | null;
+  dashboardLayout: string[];
 };
 
 function hashToken(token: string): string {
@@ -76,6 +77,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
       yearOfStudy: users.yearOfStudy,
       domainId: users.domainId,
       domainName: domains.name,
+      dashboardLayout: users.dashboardLayout,
       isActive: users.isActive,
     })
     .from(sessions)

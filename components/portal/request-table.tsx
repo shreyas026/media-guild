@@ -19,23 +19,23 @@ export function RequestTable({
   compact?: boolean;
 }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[680px] text-left text-sm">
+    <div className="portal-table-wrap">
+      <table className="portal-table min-w-[680px]">
         <thead>
-          <tr className="font-mono text-[10px] uppercase tracking-[0.16em] text-smoke">
-            <th className="pb-3 pr-4 font-medium">Ref</th>
-            <th className="pb-3 pr-4 font-medium">Work engaged</th>
-            {showCreator ? <th className="pb-3 pr-4 font-medium">Raised by</th> : null}
-            <th className="pb-3 pr-4 font-medium">Students</th>
-            <th className="pb-3 pr-4 font-medium">OD dates</th>
-            <th className="pb-3 pr-4 font-medium">Status</th>
-            {!compact ? <th className="pb-3 font-medium">Submitted</th> : null}
+          <tr>
+            <th>Ref</th>
+            <th>Work engaged</th>
+            {showCreator ? <th>Raised by</th> : null}
+            <th>Students</th>
+            <th>OD dates</th>
+            <th>Status</th>
+            {!compact ? <th>Submitted</th> : null}
           </tr>
         </thead>
         <tbody>
           {items.map((item) => (
-            <tr key={item.id} className="border-t border-bone/10 align-top">
-              <td className="py-3 pr-4 font-mono text-xs">
+            <tr key={item.id} className="align-top">
+              <td className="whitespace-nowrap font-mono text-xs">
                 <Link
                   href={`/portal/requests/${item.id}`}
                   className="text-bone underline decoration-crimson/60 underline-offset-4 transition hover:text-crimson"
@@ -43,20 +43,22 @@ export function RequestTable({
                   {item.code}
                 </Link>
               </td>
-              <td className="py-3 pr-4">
-                <p className="max-w-[220px] truncate font-medium text-bone">{item.work}</p>
+              <td>
+                <p className="max-w-[240px] truncate font-medium text-bone">{item.work}</p>
                 {item.venue ? (
-                  <p className="mt-0.5 max-w-[220px] truncate text-xs text-smoke-dim">{item.venue}</p>
+                  <p className="mt-0.5 max-w-[240px] truncate text-xs text-smoke-dim">
+                    {item.venue}
+                  </p>
                 ) : null}
               </td>
               {showCreator ? (
-                <td className="py-3 pr-4 text-sm text-bone-dim">{item.creatorName}</td>
+                <td className="text-sm text-bone-dim">{item.creatorName}</td>
               ) : null}
-              <td className="py-3 pr-4 font-mono text-xs text-bone-dim">{item.participantCount}</td>
-              <td className="whitespace-nowrap py-3 pr-4 font-mono text-xs text-bone-dim">
+              <td className="font-mono text-xs text-bone-dim">{item.participantCount}</td>
+              <td className="whitespace-nowrap font-mono text-xs text-bone-dim">
                 {dateRange(item.firstDate, item.lastDate)}
               </td>
-              <td className="py-3 pr-4">
+              <td>
                 <div className="flex flex-col items-start gap-1.5">
                   <StatusBadge status={item.status} />
                   {item.signatureState !== "NOT_REQUIRED" || item.status === "APPROVED" ? (
@@ -65,7 +67,7 @@ export function RequestTable({
                 </div>
               </td>
               {!compact ? (
-                <td className="whitespace-nowrap py-3 font-mono text-[11px] text-smoke">
+                <td className="whitespace-nowrap font-mono text-[11px] text-smoke">
                   {formatDateTime(item.submittedAt)}
                 </td>
               ) : null}

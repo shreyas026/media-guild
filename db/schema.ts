@@ -59,6 +59,7 @@ export const users = pgTable(
     classSection: text("class_section").notNull().default(""),
     yearOfStudy: text("year_of_study").notNull().default(""),
     domainId: uuid("domain_id").references(() => domains.id, { onDelete: "set null" }),
+    dashboardLayout: jsonb("dashboard_layout").$type<string[]>().notNull().default([]),
     isActive: boolean("is_active").notNull().default(true),
     lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

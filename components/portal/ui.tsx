@@ -1,25 +1,26 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { SIGNATURE_LABEL, STATUS_SHORT, STATUS_TONE } from "@/lib/od";
 import type { OdStatus, SignatureState } from "@/db/schema";
+import { CountUp } from "./count-up";
 
-export const inputClass =
-  "w-full rounded-lg border border-bone/15 bg-white/[0.03] px-3 py-2 text-sm text-bone placeholder:text-smoke-dim/70 transition focus:border-crimson/70 focus:outline-none focus:ring-1 focus:ring-crimson/40 disabled:opacity-60";
+export const inputClass = "portal-input px-3.5 py-2.5 text-sm";
 
 export const labelClass =
   "mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-smoke";
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-deep disabled:cursor-not-allowed disabled:opacity-60";
+  "portal-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition duration-300 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const btnSecondary =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-bone/20 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-bone transition hover:border-bone/40 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-60";
+  "portal-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl border border-bone/15 px-4 py-2.5 text-sm font-medium text-bone transition duration-300 hover:border-bone/35 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const btnDanger =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-crimson/30 bg-crimson/10 px-4 py-2.5 text-sm font-medium text-[#e28d8d] transition hover:bg-crimson/20 disabled:cursor-not-allowed disabled:opacity-60";
+  "portal-btn-danger inline-flex items-center justify-center gap-2 rounded-xl border border-crimson/30 px-4 py-2.5 text-sm font-medium text-[#f0b3ae] transition duration-300 hover:border-crimson/55 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const btnSmall =
-  "inline-flex items-center justify-center gap-1.5 rounded-md border border-bone/20 bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-bone transition hover:border-bone/40 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-60";
+  "portal-btn-secondary inline-flex items-center justify-center gap-1.5 rounded-lg border border-bone/15 px-2.5 py-1.5 text-xs font-medium text-bone transition duration-300 hover:border-bone/35 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Card({
   children,
@@ -29,24 +30,17 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section
-      className={cn(
-        "rounded-2xl border border-bone/10 bg-white/[0.025] p-5 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] md:p-6",
-        className,
-      )}
-    >
-      {children}
-    </section>
+    <section className={cn("portal-panel p-5 md:p-6", className)}>{children}</section>
   );
 }
 
 const badgeTones: Record<string, string> = {
-  neutral: "border-bone/20 bg-white/[0.05] text-bone-dim",
-  crimson: "border-crimson/40 bg-crimson/15 text-[#e28d8d]",
-  green: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
-  amber: "border-amber-400/30 bg-amber-400/10 text-amber-200",
-  blue: "border-sky-400/30 bg-sky-400/10 text-sky-200",
-  red: "border-crimson/30 bg-crimson/10 text-[#e28d8d]",
+  neutral: "border-bone/15 bg-white/[0.045] text-bone-dim",
+  crimson: "border-crimson/40 bg-crimson/15 text-[#f0b3ae]",
+  green: "border-emerald-400/25 bg-emerald-400/10 text-emerald-200",
+  amber: "border-amber-400/25 bg-amber-400/10 text-amber-200",
+  blue: "border-sky-400/25 bg-sky-400/10 text-sky-200",
+  red: "border-crimson/30 bg-crimson/10 text-[#f0b3ae]",
 };
 
 export function Badge({
@@ -103,17 +97,28 @@ export function Alert({
   className?: string;
 }) {
   const tones = {
-    info: "border-sky-400/30 bg-sky-400/10 text-sky-100",
-    success: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-    error: "border-crimson/35 bg-crimson/10 text-[#f0c2c1]",
-    warning: "border-amber-400/30 bg-amber-400/10 text-amber-100",
+    info: "border-sky-400/25 bg-sky-400/[0.08] text-sky-100",
+    success: "border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-100",
+    error: "border-crimson/35 bg-crimson/[0.1] text-[#f3c8c4]",
+    warning: "border-amber-400/25 bg-amber-400/[0.08] text-amber-100",
+  };
+  const dots = {
+    info: "bg-sky-300",
+    success: "bg-emerald-300",
+    error: "bg-crimson",
+    warning: "bg-amber-300",
   };
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={cn("rounded-xl border px-4 py-3 text-sm leading-relaxed", tones[tone], className)}
+      className={cn(
+        "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm leading-relaxed shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+        tones[tone],
+        className,
+      )}
     >
-      {children}
+      <span className={cn("mt-1.5 size-1.5 shrink-0 rounded-full", dots[tone])} aria-hidden />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }
@@ -132,8 +137,16 @@ export function Flash({
   if (!okText && !errorText) return null;
   return (
     <div className="space-y-3">
-      {okText ? <Alert tone={okTone}>{okText}</Alert> : null}
-      {errorText ? <Alert tone="error">{errorText}</Alert> : null}
+      {okText ? (
+        <div className="portal-flash">
+          <Alert tone={okTone}>{okText}</Alert>
+        </div>
+      ) : null}
+      {errorText ? (
+        <div className="portal-flash-error portal-flash" key={errorText}>
+          <Alert tone="error">{errorText}</Alert>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -150,18 +163,19 @@ export function PageHeading({
   actions?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="portal-page-heading flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-crimson">
-            {eyebrow}
+          <p className="mb-2 flex items-center font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-smoke">
+            <span className="portal-eyebrow-dot" aria-hidden />
+            <span className="text-crimson">{eyebrow}</span>
           </p>
         ) : null}
-        <h1 className="font-display text-3xl leading-none tracking-wide text-bone md:text-4xl">
+        <h1 className="font-display text-4xl leading-[0.92] tracking-wide text-bone md:text-5xl">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-smoke">{description}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-smoke">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -181,12 +195,20 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-dashed border-bone/15 bg-white/[0.015] px-6 py-10 text-center",
+        "portal-panel flex flex-col items-center justify-center px-6 py-10 text-center",
         className,
       )}
     >
-      <p className="font-serif text-xl italic text-bone-dim">{title}</p>
-      {children ? <div className="mx-auto mt-2 max-w-md text-sm text-smoke">{children}</div> : null}
+      <span className="portal-empty-rings" aria-hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className="text-crimson">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5v4.8l3 1.8" strokeLinecap="round" />
+        </svg>
+      </span>
+      <p className="font-serif text-2xl italic text-bone">{title}</p>
+      {children ? (
+        <div className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-smoke">{children}</div>
+      ) : null}
     </div>
   );
 }
@@ -231,22 +253,32 @@ export function StatCard({
   const inner = (
     <div
       className={cn(
-        "h-full rounded-2xl border p-5 transition",
-        accent
-          ? "border-crimson/35 bg-crimson/[0.08] hover:border-crimson/60"
-          : "border-bone/10 bg-white/[0.025] hover:border-bone/25",
+        "portal-panel portal-spotlight-card h-full p-5 transition",
+        href ? "portal-panel-lift" : "",
+        accent ? "border-crimson/35 bg-crimson/[0.07]" : "",
       )}
     >
       <p className={labelClass}>{label}</p>
-      <p className="mt-1 font-display text-4xl leading-none text-bone">{value}</p>
+      <p className="portal-kpi-value mt-1.5">
+        {typeof value === "number" ? (
+          <CountUp value={value} />
+        ) : /^\d+$/.test(value.trim()) ? (
+          <CountUp value={value} />
+        ) : (
+          value
+        )}
+      </p>
       {hint ? <p className="mt-2 text-xs leading-relaxed text-smoke">{hint}</p> : null}
     </div>
   );
   if (href) {
     return (
-      <a href={href} className="block h-full rounded-2xl focus-visible:outline-offset-4">
+      <Link
+        href={href}
+        className="block h-full rounded-[1.25rem] transition-transform focus-visible:outline-offset-4"
+      >
         {inner}
-      </a>
+      </Link>
     );
   }
   return inner;
