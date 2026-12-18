@@ -2,6 +2,7 @@
 // Portraits are optimized derivatives of the raw images/ folder; register
 // numbers, phone numbers, sections and contact details are intentionally absent.
 // Office and co-office roles follow the 2026 roster tiers and domain names.
+// Guild staff (Krithika and Thousiff) are published as Faculty Coordinators.
 
 export type Person = {
   slug: string;
@@ -29,13 +30,13 @@ export const leadership: Person[] = [
   {
     slug: "krithika",
     name: "Krithika",
-    role: "Staff",
+    role: "Faculty Coordinator",
     image: portrait("krithika"),
   },
   {
     slug: "thousiff",
     name: "Thousiff",
-    role: "Staff",
+    role: "Faculty Coordinator",
     image: portrait("thousiff"),
   },
 ];

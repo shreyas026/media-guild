@@ -64,8 +64,9 @@ export function PeopleShowcase() {
 
         <Reveal className="lg:col-span-5 lg:col-start-8 lg:pt-9" delay={0.08}>
           <p className="max-w-[42ch] text-sm leading-relaxed text-smoke md:text-base">
-            The Guild office, staff and domain bearers who keep the room
-            running this year — from the first brief to the final signature.
+            The Guild office, faculty coordinators and domain bearers who keep
+            the room running this year — from the first brief to the final
+            signature.
           </p>
           <p className="label mt-5 text-smoke-dim">
             26 portraits · seven domains
@@ -74,8 +75,8 @@ export function PeopleShowcase() {
       </div>
 
       <div className="mt-10 md:mt-14">
-        <div className="flex items-end justify-between gap-4 border-b border-bone/10 pb-3">
-          <p className="label text-bone">Guild office &amp; staff</p>
+        <div className="flex flex-col gap-1.5 border-b border-bone/10 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <p className="label text-bone">Guild office &amp; faculty coordinators</p>
           <p className="label text-smoke-dim">04 portraits</p>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
@@ -93,7 +94,7 @@ export function PeopleShowcase() {
       </div>
 
       <div className="mt-12 md:mt-16">
-        <div className="flex items-end justify-between gap-4 border-b border-bone/10 pb-3">
+        <div className="flex flex-col gap-1.5 border-b border-bone/10 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <p className="label text-bone">Office &amp; co-office bearers</p>
           <p className="label text-smoke-dim">22 bearers · seven domains</p>
         </div>
