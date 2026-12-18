@@ -47,3 +47,7 @@ next-env.d.ts
 /scripts/reel/.cache/
 /scripts/reel/master/
 /scripts/reel/preview/
+
+# private research folders — never publish
+/Aayatana_Career_Due_Diligence/
+/MediaCreche_Complete_Research/
